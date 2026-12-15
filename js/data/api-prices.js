@@ -5,7 +5,7 @@
    dated at "since" (the first refresh that saw it). Absent file / absent key →
    factors.js anchors are used unchanged. */
 window.MMURR_API_PRICES = {
-  "fetched": "2026-12-07",
+  "fetched": "2026-12-15",
   "source": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
   "models": {
     "oa:auto": {
@@ -73,7 +73,7 @@ window.MMURR_API_PRICES = {
     "Moonshot AI": {
       "in": 3,
       "out": 15,
-      "n": 20
+      "n": 25
     },
     "DeepSeek": {
       "in": 1.67,
@@ -88,7 +88,7 @@ window.MMURR_API_PRICES = {
     "Zhipu / Z.ai": {
       "in": 1.4,
       "out": 4.4,
-      "n": 13
+      "n": 12
     },
     "Meta": {
       "in": 0.302,
@@ -108,7 +108,7 @@ window.MMURR_API_PRICES = {
     "MiniMax": {
       "in": 0.3,
       "out": 1.2,
-      "n": 19
+      "n": 20
     },
     "Microsoft": {
       "in": 0.097,
@@ -191,6 +191,7 @@ window.MMURR_API_PRICES = {
     "gpt-6.2-astra-healthcare",
     "gpt-6.2-sol",
     "gpt-6.2-sol-healthcare",
+    "gpt-6.3-astra",
     "mistral/mistral-large-3",
     "mistral/mistral-large-4",
     "mistral/mistral-large-4-0",

@@ -35,13 +35,18 @@ jobs:
           for id in $NEW_IDS; do body+="- \`$id\`"$'\n'; done
           body+=$'\n'"If one of these replaces a model on the site, add a dated step for it in js/factors.js (models.axis) and point its lineage in tools/refresh-prices.mjs (MAP) at the new ID. Otherwise close this issue."
           gh issue create --title "New AI models to review ($(date +%Y-%m-%d))" --body "$body"
-      - name: Refresh the capability index (a failure keeps the old file)
+      - id: eci
+        name: Refresh the capability index (a failure keeps the old file)
         continue-on-error: true
         run: node tools/refresh-eci.mjs
       - id: fresh
         name: What is going stale?
         run: |
           node tools/check-fresh.mjs | tee /tmp/fresh.md
+          if [ "${{ steps.eci.outcome }}" = "failure" ]; then
+            echo '- [ ] The capability index import failed today. See this run'"'"'s log.' >> /tmp/fresh.md
+            echo "count=1" >> "$GITHUB_OUTPUT"
+          fi
       - name: Keep one freshness issue up to date
         env:
           GH_TOKEN: ${{ github.token }}

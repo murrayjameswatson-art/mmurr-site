@@ -9,10 +9,16 @@ window.MMURR_API_PRICES = {
   "source": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
   "models": {
     "oa:auto": {
-      "id": "gpt-6.1-sol",
+      "id": "gpt-6.2-sol",
       "in": 2,
       "out": 10,
-      "since": "2026-11-16"
+      "since": "2026-12-21"
+    },
+    "oa:astra": {
+      "id": "gpt-6.3-astra",
+      "in": 8,
+      "out": 40,
+      "since": "2026-12-21"
     },
     "oa:mini": {
       "id": "gpt-6-luna",
@@ -27,10 +33,10 @@ window.MMURR_API_PRICES = {
       "since": "2026-09-29"
     },
     "gm:pro": {
-      "id": "gemini/gemini-3.1-pro-preview",
-      "in": 2,
-      "out": 12,
-      "since": "2026-09-29"
+      "id": "gemini/gemini-4-carbon",
+      "in": 4,
+      "out": 20,
+      "since": "2026-12-21"
     },
     "an:haiku": {
       "id": "claude-haiku-5-5",
@@ -39,16 +45,16 @@ window.MMURR_API_PRICES = {
       "since": "2026-11-16"
     },
     "an:sonnet": {
-      "id": "claude-sonnet-5-5",
+      "id": "claude-sonnet-5-6",
       "in": 2,
       "out": 10,
-      "since": "2026-09-29"
+      "since": "2026-12-21"
     },
     "an:opus": {
-      "id": "claude-opus-5-5",
+      "id": "claude-opus-5-6",
       "in": 4,
       "out": 20,
-      "since": "2026-09-29"
+      "since": "2026-12-21"
     },
     "an:fable": {
       "id": "claude-fable-5-2",
@@ -136,10 +142,12 @@ window.MMURR_API_PRICES = {
     "claude-opus-4-8",
     "claude-opus-5",
     "claude-opus-5-5",
+    "claude-opus-5-6",
     "claude-sonnet-4-5",
     "claude-sonnet-4-6",
     "claude-sonnet-5",
     "claude-sonnet-5-5",
+    "claude-sonnet-5-6",
     "gemini/gemini-2.5-flash",
     "gemini/gemini-2.5-flash-lite",
     "gemini/gemini-2.5-pro",
@@ -152,7 +160,6 @@ window.MMURR_API_PRICES = {
     "gemini/gemini-4-argon",
     "gemini/gemini-4-carbon",
     "gemini/gemini-4-helium",
-    "gemini/gemini-4-helium-eap",
     "gemini/gemini-4-hydrogen",
     "gemini/gemini-4-neon",
     "gpt-3.5-turbo",
@@ -183,20 +190,13 @@ window.MMURR_API_PRICES = {
     "gpt-5.6-sol",
     "gpt-5.6-terra",
     "gpt-6-astra",
-    "gpt-6-astra-healthcare",
     "gpt-6-luna",
-    "gpt-6-luna-healthcare",
     "gpt-6-sol",
     "gpt-6.1-sol",
-    "gpt-6.1-sol-healthcare",
     "gpt-6.1-terra",
-    "gpt-6.1-terra-healthcare",
     "gpt-6.2-astra",
-    "gpt-6.2-astra-healthcare",
     "gpt-6.2-sol",
-    "gpt-6.2-sol-healthcare",
     "gpt-6.3-astra",
-    "gpt-6.3-astra-healthcare",
     "mistral/mistral-large-3",
     "mistral/mistral-large-4",
     "mistral/mistral-large-4-0",

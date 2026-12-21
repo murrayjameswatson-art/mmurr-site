@@ -36,7 +36,7 @@
       <div class="vessel"><b>${ax.group}<br>${ax.io[2]}</b><span>${step[3]} Wh a prompt${ax.assumedWh ? ', our assumption' : ''}</span></div>
       <ul class="outs">${outs.map(([c,q,s]) => `<li style="--c:var(${c})"><span class="p" aria-hidden="true"></span><span class="q"><b>${q}</b><span>${s}</span></span></li>`).join('')}</ul>`;
     $('pf-note').innerHTML = `Half the tokens in, half out, at 20 prompts a working day. Carbon uses an estimate of the grid the vendor serves from
-      (${ci} kg CO₂e/kWh). One plain text prompt: long reasoning, images and agents use far more. <a href="handbook.html">See the working</a>.`;
+      (${ci} kg CO₂e/kWh). This is a typical text prompt. OpenAI's average is nine times its typical one, because long agent jobs use so much more. <a href="handbook.html">See the working</a>.`;
   }
 
   const sel = $('pf-model'); let og, last;

@@ -4,6 +4,7 @@ Source for [mmurr.ai](https://mmurr.ai): small browser-based experiments in AI, 
 
 ## Tools
 
+- **Model Evolution** (`evolution.html`): capability, task length, price and energy from March 2023 to today, with a date slider. Model history is in `js/data/evolution.js`; the capability index in `js/data/eci.js` refreshes itself.
 - **Snowflake AI Cost** (`snowflake.html`): what a team's plain-English questions cost in CoCo or CoWork, by model, with the warehouse. Rates in `js/data/snowflake.js` are copied by hand from Snowflake's consumption table and carry their effective date.
 - **AI Impact Calculator** (`prices.html`): the cost, energy, CO₂e and water of a fixed AI stack since 2023, licence vs raw-API break-even, and per-prompt impact.
 - **AI Cost-of-Service Model** (`costmodel.html`): a first-principles estimate of what it costs a vendor to *serve* a token, in six cost layers, set against the list price, plus a whole-company annual footprint.
@@ -20,7 +21,7 @@ Source for [mmurr.ai](https://mmurr.ai): small browser-based experiments in AI, 
 
 ## Data freshness
 
-A GitHub Action refreshes API prices weekly from the LiteLLM registry (`tools/refresh-prices.mjs` → `js/data/api-prices.js`). Another refreshes GBP/USD FX monthly from ECB data (`tools/refresh-fx.mjs` → `js/data/fx-history.js`). Each tool page has a title block that separates what a robot *fetched* from what a person last *checked* (`MMURR_CHECKED` in `js/factors.js`; change it when you have checked, not when a file changes). Price changes a vendor has already announced go in `models.scheduled` and switch on by date. When the registry gains a new model ID in a family the site tracks, the weekly run opens a GitHub issue so the lineages in `js/factors.js` get a human update instead of quietly going stale. Price *history* is hand-curated in `js/factors.js`, the single source of truth for every cross-page number.
+A GitHub Action runs every morning. It refreshes the Epoch Capabilities Index (`tools/refresh-eci.mjs`), runs a freshness check (`tools/check-fresh.mjs`, which opens an issue when something is overdue, about to change price, or missing from the model history), and refreshes API prices from the LiteLLM registry (`tools/refresh-prices.mjs` → `js/data/api-prices.js`). Another refreshes GBP/USD FX monthly from ECB data (`tools/refresh-fx.mjs` → `js/data/fx-history.js`). Each tool page has a title block that separates what a robot *fetched* from what a person last *checked* (`MMURR_CHECKED` in `js/factors.js`; change it when you have checked, not when a file changes). Price changes a vendor has already announced go in `models.scheduled` and switch on by date. When the registry gains a new model ID in a family the site tracks, the run opens a GitHub issue so the lineages in `js/factors.js` get a human update instead of quietly going stale. Price *history* is hand-curated in `js/factors.js`, the single source of truth for every cross-page number.
 
 ## Design
 

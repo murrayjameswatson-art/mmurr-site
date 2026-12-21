@@ -218,7 +218,7 @@ window.MMURR_DATA = {
     chatgptPlus: { label:'ChatGPT Plus — personal', name:'ChatGPT Plus', provider:'OpenAI', color:'#2F78B0', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2023-02',20]], lagDays:0, lineage:'oa:auto', windowMTok:0.5, pricing_mode:'regional_list',
                    local:{ UK:[['2023-02',20]] },                        // fixed ≈£20 incl VAT at UK checkout (SOURCED)
-                   models:['oa:auto','oa:think','oa:mini'] },
+                   models:['oa:auto','oa:think','oa:mini','oa:astra'] },
     claudePro:   { label:'Claude Pro — personal', name:'Claude Pro', provider:'Anthropic', color:'#3E9C78', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2023-09',20]], lagDays:0, lineage:'an:sonnet', windowMTok:0.5, pricing_mode:'usd_fx',
                    models:['an:haiku','an:sonnet','an:opus','an:fable'] },
@@ -280,7 +280,7 @@ window.MMURR_DATA = {
     // Steps WITHOUT an io pair are mix-locked: the traffic-mix slider cannot
     // re-blend them and they display "historical point, 50/50 only".
     backend: [
-      ['2023-11','GPT-4 Turbo',20,3.0,[10,30]],['2024-05','GPT-4o',6.25,0.9,[2.5,10]],['2025-03','GPT-4.1',5.0,0.6,[2,8]],
+      ['2023-11','GPT-4 Turbo',20,3.0,[10,30]],['2024-05','GPT-4o',10,0.9,[5,15]],['2024-08','GPT-4o (price cut)',6.25,0.9,[2.5,10]],['2025-03','GPT-4.1',5.0,0.6,[2,8]],
       ['2025-08','GPT-5',5.6,0.34,[1.25,10]],['2025-12','GPT-5.2',7.9,0.31,[1.75,14]],['2026-03','GPT-5.4',8.75,0.55,[2.5,15]],
       // GPT-5.5 launched 23 Apr 2026 at $5/$30 — a straight 2× on GPT-5.4 ($2.50/$15).
       // GPT-5.6 (Sol/Terra/Luna) GA 9 Jul 2026; Sol is the flagship backend at the
@@ -294,6 +294,8 @@ window.MMURR_DATA = {
       ['2026-04','GPT-5.5',17.5,0.31,[5,30]],['2026-07','GPT-5.6 Sol',17.5,0.31,[5,30]],
       ['2026-08','GPT-5.6 Sol promo',12,0.31,[4,20]],
       ['2026-10','GPT-6.1 Sol',6,0.31,[2,10]],
+      // GPT-6.2 Sol joined the Copilot model picker from 20 Nov 2026 (MC1560916).
+      ['2026-11','GPT-6.2 Sol',6,0.31,[2,10]],
     ],
 
     // Main-model axis: which lineage drives the API line + footprint overlay.
@@ -301,12 +303,19 @@ window.MMURR_DATA = {
     defaultAxis: 'oa:auto',
     axis: {
       // GPT-6 Sol launched 22 Sep 2026 and GPT-6.1 Sol reached ChatGPT on 29 Sep, both
-      // at $2/$10 (OpenAI pricing page, 16 Nov 2026). Wh carried from GPT-5.6 (assumption).
-      'oa:auto':  {group:'OpenAI', label:'Auto', conf:'SOURCED', io:[2,10,'GPT-6.1 Sol (Auto)'],
-        steps:[['2024-05','GPT-4o',6.25,0.9,[2.5,10]],['2025-03','GPT-4.1',5.0,0.6,[2,8]],['2025-08','GPT-5',5.6,0.34,[1.25,10]],
+      // at $2/$10 (OpenAI pricing page, 16 Nov 2026). Wh from July 2026 is
+      // OpenAI's own median, 0.33 (Inference Water and Energy Use, 9 Dec 2026). Its MEAN is 2.9:
+      // long agent jobs are nine times a typical request and are not modelled here.
+      'oa:auto':  {group:'OpenAI', label:'Auto', conf:'SOURCED', io:[2,10,'GPT-6.2 Sol (Auto)'],
+        steps:[['2024-05','GPT-4o',10,0.9,[5,15]],['2024-08','GPT-4o (price cut)',6.25,0.9,[2.5,10]],['2025-03','GPT-4.1',5.0,0.6,[2,8]],['2025-08','GPT-5',5.6,0.34,[1.25,10]],
                ['2025-12','GPT-5.2',7.9,0.31,[1.75,14]],['2026-03','GPT-5.4',8.75,0.55,[2.5,15]],['2026-04','GPT-5.5',17.5,0.31,[5,30]],
-               ['2026-07','GPT-5.6 Sol',17.5,0.31,[5,30]],['2026-08','GPT-5.6 Sol promo',12,0.31,[4,20]],
-               ['2026-10','GPT-6.1 Sol',6,0.31,[2,10]]]},
+               ['2026-07','GPT-5.6 Sol',17.5,0.33,[5,30]],['2026-08','GPT-5.6 Sol promo',12,0.33,[4,20]],
+               ['2026-10','GPT-6.1 Sol',6,0.33,[2,10]],['2026-11','GPT-6.2 Sol',6,0.33,[2,10]]]},
+      // Flagship tier above Sol: GPT-6 Astra $10/$50 (3 Sep 2026), GPT-6.2 Astra cut it to
+      // $8/$40 (17 Nov), GPT-6.3 Astra held (11 Dec). LiteLLM registry, 21 Dec 2026. No
+      // published energy figure: Wh is assumed equal to the Fable tier.
+      'oa:astra': {group:'OpenAI', label:'Astra', conf:'SOURCED', assumedWh:true, io:[8,40,'GPT-6.3 Astra'],
+        steps:[['2026-09','GPT-6 Astra',30,0.6,[10,50]],['2026-11','GPT-6.2 Astra',24,0.6,[8,40]],['2026-12','GPT-6.3 Astra',24,0.6,[8,40]]]},
       // GPT-5.x Thinking tiers are not separately priced API SKUs — those steps
       // stay mix-locked (no io pair); o1/o3 archive prices are public. GPT-5.6
       // Thinking (VERIFY) rides the Sol backend from Jul 2026. Not yet moved to GPT-6:
@@ -326,11 +335,11 @@ window.MMURR_DATA = {
       // $1.50/$7.50 from 1 Jan 2027 (ai.google.dev/gemini-api/docs/pricing).
       'gm:flash': {group:'Google', label:'Gemini Flash', conf:'SOURCED', io:[0.75,3.75,'Gemini 3.8 Flash'],
         steps:[['2024-05','1.5 Flash',0.70,0.30,[0.35,1.05]],['2024-08','1.5 Flash-002',0.19,0.24,[0.075,0.30]],['2025-06','2.5 Flash',1.40,0.24,[0.30,2.50]],['2026-05','3.5 Flash',5.25,0.24,[1.50,9.00]],['2026-07','3.6 Flash',4.50,0.24,[1.50,7.50]],['2026-08','3.7 Flash (intro price to 31 Dec)',2.25,0.24,[0.75,3.75]],['2026-09','3.8 Flash (intro price to 31 Dec)',2.25,0.24,[0.75,3.75]]]},
-      // Gemini 4 "Argon" (broad API access 13 Oct 2026; reported $2/$10 intro to 30 Nov,
-      // then $4/$20) is not added: Google hasn't said which tier it replaces, and the
-      // figures are secondary-source only. Revisit once ai.google.dev lists it.
-      'gm:pro':   {group:'Google', label:'Gemini Pro', conf:'VERIFY', assumedWh:true, io:[2.00,12.00,'Gemini 3.1 Pro'],
-        steps:[['2024-02','1.5 Pro',7.0,0.6,[3.5,10.5]],['2025-03','2.5 Pro',5.6,0.4,[1.25,10]],['2025-11','3 Pro',7.0,0.4,[2,12]],['2026-05','3.1 Pro',7.0,0.4,[2,12]]]},
+      // Google's top paid model: 3.1 Pro until Gemini 4 Carbon (10 Nov 2026), which Google calls
+      // its most capable reasoning model. $2/$10 introductory to 30 Nov, $4/$20 since. 3.1 Pro
+      // is still sold at $2/$12. Argon (13 Oct to 15 Dec 2026) came and went between the two.
+      'gm:pro':   {group:'Google', label:'Gemini Pro / Carbon', conf:'VERIFY', assumedWh:true, io:[4.00,20.00,'Gemini 4 Carbon'],
+        steps:[['2024-02','1.5 Pro',7.0,0.6,[3.5,10.5]],['2025-03','2.5 Pro',5.6,0.4,[1.25,10]],['2025-11','3 Pro',7.0,0.4,[2,12]],['2026-02','3.1 Pro',7.0,0.4,[2,12]],['2026-11','4 Carbon (intro price)',6,0.4,[2,10]],['2026-12','4 Carbon',12,0.4,[4,20]]]},
       // Grok 4.6 and 4.7 (21 Sep 2026) held $2/$6 (xAI language-models API via LiteLLM).
       'xa:grok':  {group:'xAI', label:'Grok', conf:'VERIFY', assumedWh:true, io:[2.00,6.00,'Grok 4.7'],
         steps:[['2025-02','Grok 3',9.0,0.4,[3,15]],['2025-07','Grok 4',9.0,0.4,[3,15]],['2026-03','Grok 4.3',1.9,0.35,[1.25,2.5]],['2026-07','Grok 4.5',4.0,0.35,[2,6]],['2026-09','Grok 4.7',4.0,0.35,[2,6]]]},
@@ -349,10 +358,12 @@ window.MMURR_DATA = {
       // was swapped" story — kept intentionally); Sonnet 5 (Jul 2026) cut it to
       // $2/$10 on intro pricing through 31 Aug 2026; Sonnet 5.5 (28 Sep 2026) kept $2/$10.
       // Opus 5 (24 Jul 2026) held $5/$25; Opus 5.5 (22 Sep 2026) cut it 20% to $4/$20.
-      'an:sonnet':{group:'Anthropic', label:'Sonnet', conf:'SOURCED', assumedWh:true, io:[2,10,'Sonnet 5.5'],
-        steps:[['2024-06','Sonnet 3.5',9.0,0.34,[3,15]],['2025-09','Sonnet 4.5',9.0,0.34,[3,15]],['2026-01','Sonnet 4.6',9.0,0.34,[3,15]],['2026-07','Sonnet 5',6.0,0.34,[2,10]],['2026-09','Sonnet 5.5',6.0,0.34,[2,10]]]},
-      'an:opus':  {group:'Anthropic', label:'Opus', conf:'SOURCED', assumedWh:true, io:[4,20,'Opus 5.5'],
-        steps:[['2024-03','Opus 3',45,0.6,[15,75]],['2025-08','Opus 4.1',45,0.6,[15,75]],['2026-01','Opus 4.6',15,0.5,[5,25]],['2026-05','Opus 4.8',15,0.5,[5,25]],['2026-07','Opus 5',15,0.5,[5,25]],['2026-09','Opus 5.5',12,0.5,[4,20]]]},
+      // Opus 5.6 and Sonnet 5.6 (21 Dec 2026) held both prices (Anthropic pricing page, same day).
+      // The Opus cut from $15/$75 to $5/$25 came with Opus 4.5 in Nov 2025, not with 4.6.
+      'an:sonnet':{group:'Anthropic', label:'Sonnet', conf:'SOURCED', assumedWh:true, io:[2,10,'Sonnet 5.6'],
+        steps:[['2024-06','Sonnet 3.5',9.0,0.34,[3,15]],['2025-09','Sonnet 4.5',9.0,0.34,[3,15]],['2026-02','Sonnet 4.6',9.0,0.34,[3,15]],['2026-07','Sonnet 5',6.0,0.34,[2,10]],['2026-09','Sonnet 5.5',6.0,0.34,[2,10]],['2026-12','Sonnet 5.6',6.0,0.34,[2,10]]]},
+      'an:opus':  {group:'Anthropic', label:'Opus', conf:'SOURCED', assumedWh:true, io:[4,20,'Opus 5.6'],
+        steps:[['2024-03','Opus 3',45,0.6,[15,75]],['2025-08','Opus 4.1',45,0.6,[15,75]],['2025-11','Opus 4.5',15,0.5,[5,25]],['2026-02','Opus 4.6',15,0.5,[5,25]],['2026-05','Opus 4.8',15,0.5,[5,25]],['2026-07','Opus 5',15,0.5,[5,25]],['2026-09','Opus 5.5',12,0.5,[4,20]],['2026-12','Opus 5.6',12,0.5,[4,20]]]},
       // Fable 5 (Jul 2026) — new Claude 5 flagship above Opus, $10/$50 (LiteLLM); Fable 5.1
       // (Sep 2026) held the price; Fable 5.2 (9 Nov 2026) cut it 20% to $8/$40 (Anthropic
       // pricing page, 16 Nov 2026). Wh assumed.
@@ -448,7 +459,8 @@ const MMURR_APPLIED = applyScheduled(MMURR_DATA.models, new Date().toISOString()
     if(MMURR_APPLIED[k] && (p.since || ref.fetched) < MMURR_APPLIED[k]) continue;
     const seen = p.since || ref.fetched, month = (seen || '').slice(0,7);
     const blend = +((p.in + p.out)/2).toFixed(2);                 // 50/50 blend (mix applied at read time)
-    if(!month || month <= last[0]){ last[2] = blend; last[4] = [p.in, p.out]; }
+    if(month && month < last[0]) continue;                        // feed is older than the hand-kept history
+    if(!month || month === last[0]){ last[2] = blend; last[4] = [p.in, p.out]; }
     else ax.steps.push([month, `${p.id} (feed ${seen})`, blend, last[3], [p.in, p.out]]);
     ax.io[0] = p.in; ax.io[1] = p.out;
   }
@@ -525,7 +537,7 @@ if(['localhost','127.0.0.1',''].includes(location.hostname)){
 // checked are different things: a robot fetches prices every week, but only a
 // person checks that the right models are on the list. Update MMURR_CHECKED when
 // you have done that, not when a file changes.
-window.MMURR_CHECKED = { models:'2026-11-16', local:'2026-11-16', cost:'2026-11', grid:'2026-07', uk:'2026-09-29' };
+window.MMURR_CHECKED = { models:'2026-12-21', evo:'2026-12-21', local:'2026-11-16', cost:'2026-11', grid:'2026-07', uk:'2026-09-29' };
 document.addEventListener('DOMContentLoaded', function(){
   const ref = window.MMURR_API_PRICES, F = window.MMURR_FX, SN = window.MMURR_SNOW, C = MMURR_CHECKED;
   const day = s => { const [y,m,d] = s.split('-').map(Number);
@@ -533,6 +545,9 @@ document.addEventListener('DOMContentLoaded', function(){
   const ALL = {
     prices: ref && ['API prices fetched', ref.fetched],
     models: ['Model list checked', C.models],
+    evo:    ['Model history checked', C.evo],
+    eci:    window.MMURR_ECI && ['Capability index fetched', MMURR_ECI.fetched],
+    metr:   window.MMURR_EVO && ['Task lengths published', MMURR_EVO.metr.published],
     snow:   SN && ['Snowflake rates checked', SN.checked],
     fx:     F && ['Exchange rate', F.months[F.months.length-1]],
     local:  ['Open models checked', C.local],

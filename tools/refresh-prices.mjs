@@ -21,14 +21,15 @@ const SOURCE = 'https://raw.githubusercontent.com/BerriAI/litellm/main/model_pri
 // chart had moved to Haiku 5.5). When a lineage moves on, update its step in
 // factors.js and its entry here together.
 const MAP = {
-  'oa:auto':  ['gpt-6.1-sol'],
+  'oa:auto':  ['gpt-6.2-sol'],
+  'oa:astra': ['gpt-6.3-astra'],
   'oa:think': [],                     // GPT-6 tiers don't map onto "Thinking" yet; anchors only
   'oa:mini':  ['gpt-6-luna'],
   'gm:flash': ['gemini/gemini-3.8-flash'],
-  'gm:pro':   ['gemini/gemini-3.1-pro-preview', 'gemini-3.1-pro-preview'],
+  'gm:pro':   ['gemini/gemini-4-carbon'],
   'an:haiku': ['claude-haiku-5-5'],
-  'an:sonnet':['claude-sonnet-5-5'],
-  'an:opus':  ['claude-opus-5-5'],
+  'an:sonnet':['claude-sonnet-5-6'],
+  'an:opus':  ['claude-opus-5-6'],
   'an:fable': ['claude-fable-5-2'],
   'xa:grok':  ['xai/grok-4.7'],
   'mi:large': ['mistral/mistral-large-4', 'mistral/mistral-large-4-0'],
@@ -57,7 +58,7 @@ const OPEN = {
 // release prompts a human update instead of the site silently going stale.
 // Dated snapshots and specialist variants are ignored to keep the list short.
 const FAMILY = /^(gpt-\d|claude-(haiku|sonnet|opus|fable|mythos)-|gemini\/gemini-\d|xai\/grok-\d|mistral\/mistral-(large|medium)-)/;
-const NOISE = /(\d{4}-\d{2}-\d{2}|-\d{8}|-\d{4}$|preview|latest|image|tts|live|transcribe|translate|codex|search|audio|realtime|cyber|vision|exp|beta|reasoning|multi-agent|customtools|chat|-gv\d|-law|-rosalind)/;
+const NOISE = /(\d{4}-\d{2}-\d{2}|-\d{8}|-\d{4}$|preview|latest|image|tts|live|transcribe|translate|codex|search|audio|realtime|cyber|vision|exp|beta|reasoning|multi-agent|customtools|chat|-gv\d|-law|-rosalind|-healthcare|-eap)/;
 
 const reg = await (await fetch(SOURCE)).json();
 

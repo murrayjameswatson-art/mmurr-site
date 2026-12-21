@@ -13,109 +13,99 @@
 <meta property="og:description" content="Every calculation on mmurr.ai, derived from first principles: energy, carbon, water, cost economics and facility build-out — with worked examples, uncertainty ranges and numbered sources.">
 <meta property="og:url" content="https://mmurr.ai/handbook.html">
 <meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="css/base.css">
 <style>
 :root{
-  --bg:#0f1218; --panel:#171b23; --panel2:#1c212b; --line:#222732;
-  --txt:#c9d1dc; --muted:#9aa3b2; --dim:#6b7280;
-  --energy:#5bd1a6; --water:#54c8e8; --cost:#e0b341; --embodied:#ff6b57; --carbon:#b18cff; --link:#7db7ff;
-  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --txt:var(--ink); --dim:var(--faint); --cost:var(--ink); --embodied:var(--violet); --carbon:var(--co2-t);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:var(--link);text-decoration:none}
-a:hover,a:focus{text-decoration:underline}
-a:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
+body{font-size:1.03rem;line-height:1.66}
 
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1160px}
 .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;align-items:start}
 
-header.top{padding:44px 0 10px;border-bottom:1px solid var(--line);margin-bottom:26px}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-h1{font-size:clamp(30px,5vw,44px);font-weight:750;letter-spacing:-.02em;margin:6px 0 8px;color:#eef2f7}
-h1 .thin{font-weight:300;color:var(--muted)}
-.sub{color:var(--muted);max-width:64ch;margin:0 0 18px}
-.backlink{font-family:var(--mono);font-size:12px}
+header.top{padding-bottom:10px;margin-bottom:26px}
+h1{max-width:none}
 
-nav.toc{position:sticky;top:18px;font-size:13.5px;padding:14px 0}
-nav.toc .nav-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+nav.toc{position:sticky;top:18px;font-size:var(--t5);padding:14px 0}
+nav.toc .nav-h{font-family:var(--sans);font-size:var(--t5);color:var(--dim);margin-bottom:10px}
 nav.toc ol{list-style:none;margin:0;padding:0}
 nav.toc li{margin:0 0 2px}
-nav.toc a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--line);line-height:1.35}
+nav.toc a{display:block;color:var(--muted);padding:4px 10px;line-height:1.35}
 nav.toc a:hover{color:var(--txt);text-decoration:none;border-left-color:var(--dim)}
-nav.toc a .n{font-family:var(--mono);font-size:11px;color:var(--dim);margin-right:7px}
+nav.toc a .n{font-family:var(--sans);font-size:var(--t5);color:var(--dim);margin-right:7px}
 
 section{margin:0 0 52px;scroll-margin-top:20px}
-h2{font-size:24px;font-weight:700;letter-spacing:-.01em;color:#eef2f7;margin:0 0 4px;padding-top:18px;border-top:1px solid var(--line)}
-h2 .sn{font-family:var(--mono);font-size:13px;color:var(--dim);font-weight:400;margin-right:10px;vertical-align:2px}
-h3{font-size:16.5px;font-weight:650;color:#dfe6ee;margin:26px 0 6px}
+h2{margin:0 0 6px;padding-top:14px;border-top:2px solid var(--ink)}
+h2 .sn{font-family:var(--sans);font-size:var(--t5);color:var(--dim);font-weight:400;margin-right:10px;vertical-align:2px}
+h3{margin:28px 0 6px}
 p{margin:10px 0}
 .lede{color:var(--muted)}
-strong{color:#e8edf4}
-small,.small{font-size:13px;color:var(--muted)}
+small,.small{font-size:var(--t5);color:var(--muted)}
 sub,sup{line-height:1}
 sub{font-size:.72em;vertical-align:-0.18em}
 sup{font-size:.72em;vertical-align:0.42em}
-code{font-family:var(--mono);font-size:.92em;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#dfe6ee}
+code{font-family:var(--sans);font-size:.92em;background:var(--panel2);padding:1px 5px;color:var(--ink)}
 
 /* in-text source links */
-a.src{font-family:var(--mono);font-size:.68em;vertical-align:0.45em;color:var(--link);padding:0 1px}
+a.src{font-family:var(--sans);font-size:.68em;vertical-align:0.45em;color:var(--link);padding:0 1px}
 
 /* confidence tags */
-.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:2px 7px;border-radius:3px;vertical-align:1px;border:1px solid;white-space:nowrap}
-.tag.sourced{color:var(--energy);border-color:rgba(91,209,166,.4);background:rgba(91,209,166,.08)}
-.tag.verify{color:var(--cost);border-color:rgba(224,179,65,.4);background:rgba(224,179,65,.08)}
-.tag.assumption{color:var(--embodied);border-color:rgba(255,107,87,.4);background:rgba(255,107,87,.08)}
-.tag.derived{color:var(--water);border-color:rgba(84,200,232,.4);background:rgba(84,200,232,.08)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:var(--t6);font-stretch:88%;white-space:nowrap;text-transform:lowercase}
+.eq .tag{margin-left:8px}
+.tag::before{content:"";width:9px;height:9px;border:1.5px solid var(--ink);flex:none}
+.tag.sourced::before{background:var(--ink)}
+.tag.derived::before{background:linear-gradient(135deg,var(--ink) 50%,transparent 50%)}
+.tag.verify::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
 
 /* ---- equations: CENTRED, wrap only at operators ---- */
-.eq{font-family:var(--mono);font-size:15px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:6px;padding:14px 18px;margin:14px 0;color:#e8edf4;text-align:center;line-height:2}
+.eq{font-family:var(--sans);font-size:15px;background:var(--panel);padding:14px 18px;margin:14px 0;color:var(--ink);text-align:center;line-height:2}
 .eq .t{white-space:nowrap;display:inline-block}
 .eq .op{color:var(--dim);padding:0 7px;display:inline-block}
 .eq .v-energy{color:var(--energy)} .eq .v-water{color:var(--water)} .eq .v-cost{color:var(--cost)} .eq .v-carbon{color:var(--carbon)} .eq .v-embodied{color:var(--embodied)}
-.where{font-size:13.5px;color:var(--muted);margin:-4px 0 14px;padding-left:18px}
-.where b{font-family:var(--mono);font-weight:500;color:var(--txt)}
+.where{font-size:var(--t5);color:var(--muted);margin:-4px 0 14px;padding-left:18px}
+.where b{font-family:var(--sans);font-weight:500;color:var(--txt)}
 
 /* ---- worked example ledger: CENTRED math, robust wrapping ---- */
-.worked{background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--line);border-radius:8px;margin:20px 0;overflow:hidden}
-.worked .wh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
-.worked .wh b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
-.worked .wh span{font-size:13px;color:var(--muted)}
+.worked{background:var(--panel);margin:20px 0;overflow:hidden}
+.worked .wh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;padding:10px 16px;border-bottom:1px solid var(--line);}
+.worked .wh b{font-family:var(--sans);font-size:var(--t5);color:var(--dim);font-weight:500}
+.worked .wh span{font-size:var(--t5);color:var(--muted)}
 .worked ol{list-style:none;counter-reset:step;margin:0;padding:10px 14px}
 .worked li{counter-increment:step;position:relative;padding:9px 8px 9px 42px;text-align:center}
-.worked li::before{content:counter(step,decimal-leading-zero);position:absolute;left:10px;top:11px;color:var(--dim);font-family:var(--mono);font-size:11px}
-.worked .m{font-family:var(--mono);font-size:14px;line-height:1.9;color:#e8edf4}
+.worked li::before{content:counter(step,decimal-leading-zero);position:absolute;left:10px;top:11px;color:var(--dim);font-family:var(--sans);font-size:var(--t5)}
+.worked .m{font-family:var(--sans);font-size:14px;line-height:1.9;color:var(--ink)}
 .worked .m .t{white-space:nowrap;display:inline-block}
 .worked .m .op{color:var(--dim);padding:0 6px;display:inline-block}
-.worked em{font-style:normal;display:block;color:var(--muted);font-size:12.5px;max-width:56ch;margin:3px auto 0;line-height:1.5}
+.worked em{font-style:normal;display:block;color:var(--muted);font-size:var(--t5);max-width:56ch;margin:3px auto 0;line-height:1.5}
 .worked .result{border-top:1px dashed var(--line);margin-top:6px;padding-top:13px}
 .worked .result .m{font-size:15px}
 .worked .result b{font-weight:650}
 @media (max-width:640px){
   .worked li{padding-left:8px;padding-top:26px}
   .worked li::before{left:50%;transform:translateX(-50%);top:6px}
-  .eq{font-size:13.5px;padding:12px 10px;overflow-x:auto}
+  .eq{font-size:var(--t5);padding:12px 10px;overflow-x:auto}
   .eq .t.small{white-space:normal}   /* long side-notes wrap; formula terms stay whole */
-  .worked .m{font-size:13px}
+  .worked .m{font-size:var(--t5)}
 }
 
 /* callouts */
-.note{border:1px solid var(--line);border-left:3px solid var(--water);background:var(--panel);border-radius:6px;padding:12px 16px;margin:14px 0;font-size:14.5px;color:var(--muted)}
-.honest{border-left-color:var(--embodied)}
-.honest .nh{color:var(--embodied)}
-.note .nh{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px;color:var(--water)}
+.note{border-left:4px solid var(--ink);background:var(--panel);padding:12px 16px;margin:14px 0;font-size:14.5px;color:var(--muted)}
+
+
+.note .nh{display:block;font-family:var(--sans);font-size:var(--t5);margin-bottom:5px;font-weight:620}
 
 /* T&D toggle */
-.tdbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:16px 0}
+.tdbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--panel);padding:12px 16px;margin:16px 0}
 .tdbar label{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--txt)}
 .tdbar input{appearance:none;width:40px;height:22px;border-radius:11px;background:var(--line);position:relative;cursor:pointer;transition:background .15s;flex:none}
 .tdbar input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
-.tdbar input:checked{background:rgba(177,140,255,.35)}
+.tdbar input:checked{background:var(--co2)}
 .tdbar input:checked::after{transform:translateX(18px);background:var(--carbon)}
 .tdbar input:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.tdbar .st{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.tdbar .st{font-family:var(--sans);font-size:var(--t5);color:var(--dim)}
 body.td .tdbar .st{color:var(--carbon)}
 .tdv{border-bottom:1px dotted var(--carbon);cursor:help}
 
@@ -123,55 +113,55 @@ body.td .tdbar .st{color:var(--carbon)}
 /* collapsible worked examples & notes */
 details.worked>summary,details.note>summary{cursor:pointer;list-style:none;user-select:none}
 details.worked>summary::-webkit-details-marker,details.note>summary::-webkit-details-marker{display:none}
-details.worked>summary::after{content:"expand \25BE";float:right;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim);padding-top:2px}
-details.worked[open]>summary::after{content:"collapse \25B4"}
+details.worked>summary::after{content:"Show";float:right;font-family:var(--sans);font-size:var(--t5);color:var(--dim);padding-top:2px}
+details.worked[open]>summary::after{content:"Hide"}
 details.note{padding:0}
-details.note>summary.nh{display:block;padding:11px 16px;margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--water)}
-details.note.honest>summary.nh{color:var(--embodied)}
-details.note>summary.nh::after{content:"show \25BE";float:right;letter-spacing:.1em;color:var(--muted)}
-details.note[open]>summary.nh::after{content:"hide \25B4"}
+details.note>summary.nh{display:block;padding:11px 16px;margin:0;font-size:var(--t5);font-weight:620}
+
+details.note>summary.nh::after{content:"Show";float:right;color:var(--muted)}
+details.note[open]>summary.nh::after{content:"Hide"}
 details.note .nb{padding:0 16px 12px}
 
 /* tables */
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0}
-th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:var(--t5);margin:14px 0}
+th{font-family:var(--sans);font-size:var(--t5);color:var(--dim);text-align:left;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
 td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--txt)}
-td.num,th.num{text-align:right;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+td.num,th.num{text-align:right;font-family:var(--sans);font-size:var(--t5);white-space:nowrap}
 tr:last-child td{border-bottom:none}
-.tbl{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:2px 8px;overflow-x:auto}
+.tbl{overflow-x:auto}
 
-figure{margin:20px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto}
-figcaption{font-size:12.5px;color:var(--dim);margin-top:10px;font-family:var(--mono)}
+figure{margin:20px 0;background:var(--panel);padding:16px;overflow-x:auto}
+figcaption{font-size:var(--t5);color:var(--dim);margin-top:10px;font-family:var(--sans)}
 svg{max-width:100%;height:auto}
-svg text{font-family:var(--mono)}
+svg text{font-family:var(--sans)}
 
 /* sources list */
-ol.srcs{margin:14px 0;padding-left:0;list-style:none;counter-reset:s;font-size:13.5px}
+ol.srcs{margin:14px 0;padding-left:0;list-style:none;counter-reset:s;font-size:var(--t5)}
 ol.srcs li{counter-increment:s;position:relative;padding:7px 8px 7px 46px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
-ol.srcs li::before{content:"[" counter(s) "]";position:absolute;left:6px;top:8px;font-family:var(--mono);font-size:12px;color:var(--dim)}
-ol.srcs li:target{background:rgba(125,183,255,.07);border-radius:6px}
-ol.srcs .u{font-family:var(--mono);font-size:12px;word-break:break-all}
+ol.srcs li::before{content:"[" counter(s) "]";position:absolute;left:6px;top:8px;font-family:var(--sans);font-size:var(--t5);color:var(--dim)}
+ol.srcs li:target{background:var(--panel);}
+ol.srcs .u{font-family:var(--sans);font-size:var(--t5);word-break:break-all}
 
-footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 48px;color:var(--dim);font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 48px;color:var(--dim);font-size:var(--t5)}
 
 @media (max-width:900px){
   .layout{grid-template-columns:minmax(0,1fr);gap:0}   /* minmax(0,…) stops wide figures stretching the column past the phone width */
-  nav.toc{position:static;border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--panel);margin-bottom:26px}
+  nav.toc{position:static;border:1px solid var(--line);padding:14px;background:var(--panel);margin-bottom:26px}
   nav.toc ol{columns:2;column-gap:18px}
 }
 @media (max-width:520px){
   nav.toc ol{columns:1}
 }
+@media(max-width:640px){figure svg{min-width:640px}}   /* wide figures scroll instead of shrinking */
 </style>
 </head>
 <body>
 <div class="wrap">
 
+<div class="site"><a class="site-mark" href="./">mmurr.ai</a><nav aria-label="Site"><a href="snowflake.html">Snowflake cost</a><a href="prices.html">Impact calculator</a><a href="local.html">Run it locally</a><a href="costmodel.html">Cost to serve</a><a href="datacentres.html">Data centres</a><a href="handbook.html" aria-current="page">Handbook</a><a href="agentic-research/">Agents</a></nav></div>
 <header class="top">
-  <div class="eyebrow">mmurr.ai · methods appendix</div>
-  <h1>Impact Handbook <span class="thin">— every number, derived</span></h1>
+  <h1>Impact Handbook: every number, worked out</h1>
   <p class="sub">This page shows the working behind every figure on the site: how a prompt becomes watt-hours, watt-hours become grams of CO₂e and millilitres of water, and how the same workload is priced under a licence versus the raw API. Each section ends with a worked example you can redo by hand, every claim carries a numbered link to the source list (§14), and every value carries a confidence tag: <span class="tag sourced">SOURCED</span> <span class="tag derived">DERIVED</span> <span class="tag verify">VERIFY</span> <span class="tag assumption">ASSUMPTION</span></p>
-  <a class="backlink" href="index.html">← mmurr.ai</a>
 </header>
 
 <div class="layout">
@@ -205,34 +195,34 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 48px;colo
 
   <figure>
     <svg viewBox="0 0 860 190" role="img" aria-label="Pipeline diagram: a prompt converts to tokens, tokens to energy, energy branches into carbon, water and cost">
-      <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6b7280"/></marker></defs>
-      <rect x="8" y="62" width="128" height="56" rx="7" fill="#1c212b" stroke="#222732"/>
-      <text x="72" y="86" text-anchor="middle" fill="#e8edf4" font-size="13">1 prompt</text>
-      <text x="72" y="104" text-anchor="middle" fill="#6b7280" font-size="10.5">a question + answer</text>
-      <line x1="136" y1="90" x2="180" y2="90" stroke="#6b7280" marker-end="url(#arr)"/>
-      <rect x="184" y="62" width="128" height="56" rx="7" fill="#1c212b" stroke="#222732"/>
-      <text x="248" y="86" text-anchor="middle" fill="#e8edf4" font-size="13">T tokens</text>
-      <text x="248" y="104" text-anchor="middle" fill="#6b7280" font-size="10.5">≈1,500 default</text>
-      <line x1="312" y1="90" x2="356" y2="90" stroke="#6b7280" marker-end="url(#arr)"/>
-      <rect x="360" y="62" width="140" height="56" rx="7" fill="#1c212b" stroke="#5bd1a6"/>
-      <text x="430" y="86" text-anchor="middle" fill="#5bd1a6" font-size="13">E energy (Wh)</text>
-      <text x="430" y="104" text-anchor="middle" fill="#6b7280" font-size="10.5">the pivot quantity</text>
-      <line x1="500" y1="78" x2="574" y2="34" stroke="#6b7280" marker-end="url(#arr)"/>
-      <line x1="500" y1="90" x2="574" y2="90" stroke="#6b7280" marker-end="url(#arr)"/>
-      <line x1="500" y1="102" x2="574" y2="148" stroke="#6b7280" marker-end="url(#arr)"/>
-      <rect x="580" y="10" width="140" height="46" rx="7" fill="#1c212b" stroke="#b18cff"/>
-      <text x="650" y="30" text-anchor="middle" fill="#b18cff" font-size="12.5">CO₂e (g)</text>
-      <text x="650" y="46" text-anchor="middle" fill="#6b7280" font-size="10">× grid intensity</text>
-      <rect x="580" y="67" width="140" height="46" rx="7" fill="#1c212b" stroke="#54c8e8"/>
-      <text x="650" y="87" text-anchor="middle" fill="#54c8e8" font-size="12.5">Water (mL)</text>
-      <text x="650" y="103" text-anchor="middle" fill="#6b7280" font-size="10">× WUE</text>
-      <rect x="580" y="124" width="140" height="46" rx="7" fill="#1c212b" stroke="#e0b341"/>
-      <text x="650" y="144" text-anchor="middle" fill="#e0b341" font-size="12.5">Cost (£)</text>
-      <text x="650" y="160" text-anchor="middle" fill="#6b7280" font-size="10">tokens × $/1M, or seats</text>
-      <text x="740" y="90" fill="#6b7280" font-size="10.5">+ embodied</text>
-      <text x="740" y="104" fill="#6b7280" font-size="10.5">(§10–11)</text>
+      <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#4F6359"/></marker></defs>
+      <rect x="8" y="62" width="128" height="56" rx="7" fill="#F5F7F4" stroke="#12261F"/>
+      <text x="72" y="86" text-anchor="middle" fill="#12261F" font-size="13">1 prompt</text>
+      <text x="72" y="104" text-anchor="middle" fill="#4F6359" font-size="10.5">a question + answer</text>
+      <line x1="136" y1="90" x2="180" y2="90" stroke="#4F6359" marker-end="url(#arr)"/>
+      <rect x="184" y="62" width="128" height="56" rx="7" fill="#F5F7F4" stroke="#12261F"/>
+      <text x="248" y="86" text-anchor="middle" fill="#12261F" font-size="13">T tokens</text>
+      <text x="248" y="104" text-anchor="middle" fill="#4F6359" font-size="10.5">≈1,500 default</text>
+      <line x1="312" y1="90" x2="356" y2="90" stroke="#4F6359" marker-end="url(#arr)"/>
+      <rect x="360" y="62" width="140" height="56" rx="7" fill="#F5F7F4" stroke="#A8380A"/>
+      <text x="430" y="86" text-anchor="middle" fill="#A8380A" font-size="13">E energy (Wh)</text>
+      <text x="430" y="104" text-anchor="middle" fill="#4F6359" font-size="10.5">the pivot quantity</text>
+      <line x1="500" y1="78" x2="574" y2="34" stroke="#4F6359" marker-end="url(#arr)"/>
+      <line x1="500" y1="90" x2="574" y2="90" stroke="#4F6359" marker-end="url(#arr)"/>
+      <line x1="500" y1="102" x2="574" y2="148" stroke="#4F6359" marker-end="url(#arr)"/>
+      <rect x="580" y="10" width="140" height="46" rx="7" fill="#F5F7F4" stroke="#765B00"/>
+      <text x="650" y="30" text-anchor="middle" fill="#765B00" font-size="12.5">CO₂e (g)</text>
+      <text x="650" y="46" text-anchor="middle" fill="#4F6359" font-size="10">× grid intensity</text>
+      <rect x="580" y="67" width="140" height="46" rx="7" fill="#F5F7F4" stroke="#14694A"/>
+      <text x="650" y="87" text-anchor="middle" fill="#14694A" font-size="12.5">Water (mL)</text>
+      <text x="650" y="103" text-anchor="middle" fill="#4F6359" font-size="10">× WUE</text>
+      <rect x="580" y="124" width="140" height="46" rx="7" fill="#F5F7F4" stroke="#12261F"/>
+      <text x="650" y="144" text-anchor="middle" fill="#12261F" font-size="12.5">Cost (£)</text>
+      <text x="650" y="160" text-anchor="middle" fill="#4F6359" font-size="10">tokens × $/1M, or seats</text>
+      <text x="740" y="90" fill="#4F6359" font-size="10.5">+ embodied</text>
+      <text x="740" y="104" fill="#4F6359" font-size="10.5">(§10–11)</text>
     </svg>
-    <figcaption>Fig. 1 — the conversion pipeline. Energy is the pivot: get E right and carbon and water follow by multiplication. Cost forks earlier, at the token count.</figcaption>
+    <figcaption>Fig. 1: the conversion pipeline. Energy is the pivot: get E right and carbon and water follow by multiplication. Cost forks earlier, at the token count.</figcaption>
   </figure>
 
   <div class="tbl"><table>
@@ -530,37 +520,37 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 48px;colo
 
   <figure>
     <svg viewBox="0 0 860 300" role="img" aria-label="Sensitivity chart: horizontal bars showing the multiplicative spread each input contributes to outputs">
-      <text x="10" y="20" fill="#6b7280" font-size="11">input</text>
-      <text x="850" y="20" fill="#6b7280" font-size="11" text-anchor="end">plausible spread on the output it feeds (log scale →)</text>
+      <text x="10" y="20" fill="#4F6359" font-size="11">input</text>
+      <text x="850" y="20" fill="#4F6359" font-size="11" text-anchor="end">plausible spread on the output it feeds (log scale →)</text>
       <g font-size="12.5">
-        <text x="10" y="58" fill="#c9d1dc">construction embodied</text>
-        <rect x="250" y="46" width="440" height="16" rx="3" fill="#ff6b57" opacity=".85"/>
-        <text x="698" y="59" fill="#ff6b57" font-size="11">~4–20×  (contested LCAs, §10)</text>
+        <text x="10" y="58" fill="#12261F">construction embodied</text>
+        <rect x="250" y="46" width="440" height="16" rx="3" fill="#7B4E9E" opacity=".85"/>
+        <text x="698" y="59" fill="#7B4E9E" font-size="11">~4–20×  (contested LCAs, §10)</text>
 
-        <text x="10" y="96" fill="#c9d1dc">WUE (facility water)</text>
-        <rect x="250" y="84" width="325" height="16" rx="3" fill="#54c8e8" opacity=".85"/>
-        <text x="583" y="97" fill="#54c8e8" font-size="11">~10×  (0.2 → 1.9 L/kWh)</text>
+        <text x="10" y="96" fill="#12261F">WUE (facility water)</text>
+        <rect x="250" y="84" width="325" height="16" rx="3" fill="#14694A" opacity=".85"/>
+        <text x="583" y="97" fill="#14694A" font-size="11">~10×  (0.2 → 1.9 L/kWh)</text>
 
-        <text x="10" y="134" fill="#c9d1dc">Wh per prompt</text>
-        <rect x="250" y="122" width="190" height="16" rx="3" fill="#5bd1a6" opacity=".85"/>
-        <text x="448" y="135" fill="#5bd1a6" font-size="11">~4×  (0.16 → 0.60 Wh, + model class)</text>
+        <text x="10" y="134" fill="#12261F">Wh per prompt</text>
+        <rect x="250" y="122" width="190" height="16" rx="3" fill="#A8380A" opacity=".85"/>
+        <text x="448" y="135" fill="#A8380A" font-size="11">~4×  (0.16 → 0.60 Wh, + model class)</text>
 
-        <text x="10" y="172" fill="#c9d1dc">hardware embodied /MW</text>
-        <rect x="250" y="160" width="150" height="16" rx="3" fill="#ff6b57" opacity=".6"/>
-        <text x="408" y="173" fill="#ff6b57" font-size="11">~2×  (750 → 1,500 t/MW; more if AI-dense)</text>
+        <text x="10" y="172" fill="#12261F">hardware embodied /MW</text>
+        <rect x="250" y="160" width="150" height="16" rx="3" fill="#7B4E9E" opacity=".6"/>
+        <text x="408" y="173" fill="#7B4E9E" font-size="11">~2×  (750 → 1,500 t/MW; more if AI-dense)</text>
 
-        <text x="10" y="210" fill="#c9d1dc">grid intensity (region)</text>
-        <rect x="250" y="198" width="120" height="16" rx="3" fill="#b18cff" opacity=".85"/>
-        <text x="378" y="211" fill="#b18cff" font-size="11">~2×  (UK 0.18 ↔ US 0.36)</text>
+        <text x="10" y="210" fill="#12261F">grid intensity (region)</text>
+        <rect x="250" y="198" width="120" height="16" rx="3" fill="#765B00" opacity=".85"/>
+        <text x="378" y="211" fill="#765B00" font-size="11">~2×  (UK 0.18 ↔ US 0.36)</text>
 
-        <text x="10" y="248" fill="#c9d1dc">token blend · prompt size · FX</text>
-        <rect x="250" y="236" width="95" height="16" rx="3" fill="#e0b341" opacity=".85"/>
-        <text x="353" y="249" fill="#e0b341" font-size="11">~1.3–2×  (cost only)</text>
+        <text x="10" y="248" fill="#12261F">token blend · prompt size · FX</text>
+        <rect x="250" y="236" width="95" height="16" rx="3" fill="#12261F" opacity=".85"/>
+        <text x="353" y="249" fill="#12261F" font-size="11">~1.3–2×  (cost only)</text>
       </g>
-      <line x1="250" y1="34" x2="250" y2="262" stroke="#222732"/>
-      <text x="10" y="288" fill="#6b7280" font-size="11">Rule of thumb: anything downstream of an embodied-carbon input is order-of-magnitude; anything downstream of a price is ±20%.</text>
+      <line x1="250" y1="34" x2="250" y2="262" stroke="#12261F"/>
+      <text x="10" y="288" fill="#4F6359" font-size="11">Rule of thumb: anything downstream of an embodied-carbon input is order-of-magnitude; anything downstream of a price is ±20%.</text>
     </svg>
-    <figcaption>Fig. 2 — sensitivity, ranked. Bar length ∝ log of the plausible multiplicative spread.</figcaption>
+    <figcaption>Fig. 2: sensitivity, ranked. Bar length ∝ log of the plausible multiplicative spread.</figcaption>
   </figure>
 
   <h3>Standing challenges to the defaults (kept live on purpose)</h3>

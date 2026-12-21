@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snowflake AI Cost — mmurr.ai</title>
+<meta name="description" content="What it costs when a team asks its Snowflake warehouse questions in plain English: CoCo and CoWork, by model, with the warehouse included. Snowflake's own rate card, runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mmurr.ai">
+<meta property="og:title" content="Snowflake AI Cost">
+<meta property="og:description" content="What it costs when a team asks its Snowflake warehouse questions in plain English: CoCo and CoWork, by model, with the warehouse included.">
+<meta property="og:url" content="https://mmurr.ai/snowflake.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/snowflake.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><a class="site-mark" href="./">mmurr.ai</a><nav aria-label="Site"><a href="snowflake.html" aria-current="page">Snowflake cost</a><a href="prices.html">Impact calculator</a><a href="local.html">Run it locally</a><a href="costmodel.html">Cost to serve</a><a href="datacentres.html">Data centres</a><a href="handbook.html">Handbook</a><a href="agentic-research/">Agents</a></nav></div>
+  <header class="top">
+    <h1>What does it cost to ask your warehouse a question?</h1>
+    <p class="sub">Snowflake's AI answers questions in plain English, and there is no seat to buy: you pay for every token
+      it reads and writes, plus the warehouse that runs its queries. This works out the bill for a team.</p>
+    <p class="asof" data-asof="snow,fx"></p>
+  </header>
+
+  <div class="sf">
+    <div class="sf-in">
+      <div><label class="f" for="sf-users">People asking</label><input type="number" id="sf-users" data-num="users" min="0" step="1" inputmode="numeric"></div>
+      <div><label class="f" for="sf-q">Questions each, per working day</label><input type="number" id="sf-q" data-num="q" min="0" step="any" inputmode="decimal"></div>
+      <div class="wide"><label class="f" id="l-kind">What they mostly ask it to do</label>
+        <div class="seg" id="sf-kind" data-for="kind" role="group" aria-labelledby="l-kind"></div><p class="hint" id="sf-eg"></p></div>
+      <div class="wide"><label class="f" for="sf-model">Model</label><select id="sf-model"></select></div>
+      <div class="wide"><label class="f" id="l-surf">Where they ask</label>
+        <div class="seg" data-for="surface" role="group" aria-labelledby="l-surf">
+          <button type="button" data-pick="coco">CoCo, for data teams</button><button type="button" data-pick="cowork">CoWork or an agent, for everyone</button></div></div>
+      <div class="wide"><label class="f" id="l-route">Where the model may run</label>
+        <div class="seg" data-for="route" role="group" aria-labelledby="l-route">
+          <button type="button" data-pick="regional">A region you choose</button><button type="button" data-pick="global">Anywhere, 9% cheaper</button></div></div>
+      <details class="logic-disclose wide">
+        <summary>Assumptions behind one question</summary>
+        <div class="sf-in">
+          <div><label class="f" for="a1">Steps (model calls)</label><input type="number" id="a1" data-num="steps" min="1" step="1"></div>
+          <div><label class="f" for="a2">Context at the start, tokens</label><input type="number" id="a2" data-num="context" min="0" step="1000"></div>
+          <div><label class="f" for="a3">Added by each result, tokens</label><input type="number" id="a3" data-num="result" min="0" step="100"></div>
+          <div><label class="f" for="a4">Written at each step, tokens</label><input type="number" id="a4" data-num="output" min="0" step="100"></div>
+          <div><label class="f" for="a5">Warehouse minutes</label><input type="number" id="a5" data-num="mins" min="0" step="any"></div>
+          <div><label class="f" for="sf-wh">Warehouse size</label><select id="sf-wh"><option>XS</option><option>S</option><option>M</option></select></div>
+          <div class="wide"><label class="f" for="sf-edition">Snowflake edition</label><select id="sf-edition">
+            <option value="standard">Standard</option><option value="enterprise">Enterprise</option><option value="critical">Business Critical</option></select>
+            <p class="hint" id="sf-wh-note"></p></div>
+          <div class="wide"><label class="f" for="a6">Measured AI Credits a question, if you have them</label><input type="number" id="a6" data-num="measured" min="0" step="any" placeholder="replaces the token assumptions">
+            <p class="hint">Get this from <a href="#measure">the query below</a>. It beats any estimate here.</p></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="sf-out" aria-live="polite">
+      <div class="k">Estimated bill, a month</div>
+      <div class="sf-total" id="sf-total"></div>
+      <p class="sf-range" id="sf-range"></p>
+      <div class="sf-facts" id="sf-facts"></div>
+    </div>
+  </div>
+  <div id="region-bar"></div>
+
+  <h2>Where one question's money goes</h2>
+  <div class="panel">
+    <div class="sf-bar" id="sf-bar" role="img"></div>
+    <table class="src sf-parts"><tbody id="sf-parts"></tbody></table>
+    <p class="sf-say" id="sf-say"></p>
+  </div>
+
+  <h2>The same work on other models</h2>
+  <div class="panel">
+    <p class="sub">Monthly bill for the team above. Choose a row to use that model. A dearer model that needs fewer steps can
+      come out cheaper, which this comparison can't show: it holds the steps fixed.</p>
+    <p class="key"><span><i style="background:#1B7F5C"></i>Warehouse</span><span><i style="background:#2F78B0"></i>AI Credits, caching applied</span></p>
+    <div class="sf-models" id="sf-models"></div>
+  </div>
+
+  <h2>Why steps cost more than you'd think</h2>
+  <div class="panel">
+    <p class="sub">An agent re-sends the whole conversation each time it takes a step. Each step adds to what the next one has
+      to read, so cost climbs faster than the step count, and much faster without caching.</p>
+    <div class="chartbox" id="sf-curve"></div>
+    <p class="sf-say" id="sf-curve-say"></p>
+  </div>
+
+  <h2>What brings the bill down</h2>
+  <div class="panel">
+    <ul class="sf-levers">
+      <li><b>Define metrics once</b><span>If "net exposure" is defined in one governed place, the agent looks it up instead of exploring tables. Fewer steps, and the same answer for everyone.</span></li>
+      <li><b>Show it fewer tables</b><span>Every table definition in scope is context that gets re-read at every step. Point it at the ten tables that matter.</span></li>
+      <li><b>Match the model to the job</b><span>Lookups rarely need the largest model. Try a smaller one on real questions and check its answers against known figures first.</span></li>
+      <li><b>Suspend the warehouse quickly</b><span>Short, scattered questions can keep a warehouse awake for longer than the queries take.</span></li>
+      <li><b>Set limits before you roll out</b><span>Snowflake offers <a href="https://docs.snowflake.com/en/user-guide/cortex-code/cost-controls" target="_blank" rel="noopener">budgets by team, quotas per user and rolling 24-hour limits</a>. Quotas and daily limits can block use. Budgets are checked periodically, so they warn rather than stop.</span></li>
+    </ul>
+  </div>
+
+  <h2 id="measure">Measure your own</h2>
+  <div class="panel">
+    <p class="sub">Once people are using CoCo, this gives AI Credits per request over the last 30 days. A question is often several
+      requests, so it groups follow-on requests under the one that started them. Put the average in the measured box above.</p>
+<pre class="sql" id="sf-sql" tabindex="0">WITH question AS (
+  SELECT COALESCE(parent_request_id, request_id) AS question_id,
+         MIN(user_name)      AS user_name,
+         MIN(interface)      AS interface,
+         SUM(token_credits)  AS ai_credits,
+         SUM(tokens)         AS tokens
+  FROM snowflake.account_usage.snowflake_coco_usage_history
+  WHERE usage_time &gt;= DATEADD('day', -30, CURRENT_TIMESTAMP())
+  GROUP BY 1
+)
+SELECT interface,
+       COUNT(*)                                   AS questions,
+       COUNT(DISTINCT user_name)                  AS people,
+       ROUND(AVG(ai_credits), 4)                  AS avg_ai_credits,
+       ROUND(APPROX_PERCENTILE(ai_credits, 0.95), 4) AS p95_ai_credits,
+       ROUND(AVG(tokens))                         AS avg_tokens
+FROM question
+GROUP BY interface
+ORDER BY questions DESC;</pre>
+    <button type="button" class="btn" id="sf-copy">Copy query</button>
+    <p class="foot">Written from Snowflake's documented columns and not yet run against a live account. It needs access to
+      SNOWFLAKE.ACCOUNT_USAGE. Snowflake says this view can lag by up to an hour.</p>
+  </div>
+
+  <h2>Rates and sources</h2>
+  <div class="panel">
+    <table class="src"><thead><tr><th>Item</th><th>Basis</th><th>How firm</th><th>Source</th></tr></thead><tbody>
+      <tr><td>AI Credit</td><td>$2.20 with regional routing, $2.00 with global, On Demand. Discounts start at contracts of $1.2M a year.</td><td><span class="conf sourced">SOURCED</span></td><td><a href="https://snowflake.com/legal/creditconsumptiontable" target="_blank" rel="noopener">Snowflake consumption table</a>, 2(b)</td></tr>
+      <tr><td>Token rates</td><td>AI Credits per million tokens, by model, listed below.</td><td><span class="conf sourced">SOURCED</span></td><td>Same table, 6(d) and 6(e)</td></tr>
+      <tr><td>Warehouse</td><td>XS is 1 Platform Credit an hour. Enterprise On Demand is $4.00 in London, $3.90 in Frankfurt, $3.00 in N. Virginia.</td><td><span class="conf sourced">SOURCED</span></td><td>Same table, 1(a) and 2(a)</td></tr>
+      <tr><td>Steps and tokens a question</td><td>Three profiles describing the work. Snowflake publishes no typical figures. Replace them with your own.</td><td><span class="conf assumption">ASSUMPTION</span></td><td>Ours</td></tr>
+      <tr><td>Prompt caching</td><td>Headline: always applies. Ceiling: never applies. The rate card prices cached tokens, but we found no Snowflake page saying when caching happens.</td><td><span class="conf assumption">ASSUMPTION</span></td><td>Ours</td></tr>
+      <tr><td>Warehouse minutes</td><td>Counts each question separately. People asking at the same time share a warehouse, so a busy team would pay less than this.</td><td><span class="conf assumption">ASSUMPTION</span></td><td>Ours</td></tr>
+    </tbody></table>
+    <details class="logic-disclose"><summary>Token rates by model</summary>
+      <p class="sub">AI Credits per million tokens: input / output / cache write / cache read. Gemini lists no cache-write rate, so the input rate is used.
+        Gemini 3.8 Flash is left out because its rate is promotional and due to double.</p>
+      <table class="src"><thead><tr><th>Model</th><th>CoCo</th><th>CoWork and agents</th></tr></thead><tbody id="sf-rates"></tbody></table>
+    </details>
+    <p class="foot">Not included: tax, storage, data transfer, Cortex Search indexes, and any discount you have negotiated. Not every model is
+      available in every region, and "regional" may still mean a region outside the UK: check before sending client data.
+      Independent of Snowflake.</p>
+  </div>
+</div>
+<script src="js/data/fx-history.js"></script>
+<script src="js/data/snowflake.js"></script>
+<script src="js/factors.js"></script>
+<script src="js/region.js"></script>
+<script src="js/svgchart.js"></script>
+<script src="js/snowflake.js"></script>
+</body>
+</html>

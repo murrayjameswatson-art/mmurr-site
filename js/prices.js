@@ -285,12 +285,12 @@ function compute(){
         if(rows[k][i]==null) continue; any=true;
         c += promptsAt(s,i)*TPP/1e6 * stepPrice(stepAt(lineageOf(s),TS[i]),MMURR_MIX.get()) * fxAt(region,m); }
       return any ? +c.toFixed(2) : null; });
-    datasets.push({ label:'Cost if billed on raw API', data:apiSeries, borderColor:'#7db7ff',
+    datasets.push({ label:'Cost if billed on raw API', data:apiSeries, borderColor:'#A3262A',
       backgroundColor:'transparent', fill:false, stack:'api', borderDash:[6,4], borderWidth:2, pointRadius:0, tension:.15 });
   }
 
   if(document.getElementById('showTotal').checked && datasets.some(d=>d.stack==='basket')){
-    datasets.push({ label:'Total', data:totals.map(v=>+v.toFixed(2)), borderColor:'#ffffff',
+    datasets.push({ label:'Total', data:totals.map(v=>+v.toFixed(2)), borderColor:'#12261F',
       backgroundColor:'transparent', fill:false, stack:'total', borderDash:[5,4], borderWidth:2, pointRadius:0, tension:.15 });
   }
   return {datasets, totals};
@@ -323,7 +323,7 @@ function setStats(totals, labels){
   document.getElementById('sNow').textContent=fmtVal(vN);
   const pct=v0? ((vN-v0)/v0*100):0;
   document.getElementById('sChange').textContent=(pct>=0?'+':'')+pct.toFixed(0)+'%';
-  document.getElementById('sChange').style.color = pct<=0?'var(--accent)':'var(--warn)';
+  document.getElementById('sChange').style.color = 'var(--ink)';
 }
 
 // --- Draw ----------------------------------------------------------------------
@@ -378,9 +378,9 @@ function renderSnapshot(){
     } else {
       const kg = wh/1000*R.pue*MMURR_ENV.ci(s.provider), L = wh/1000*R.wue;   // CO₂e kg/mo · water L/mo
       body = `<div class="snap-fp">
-        <div><span class="k"><i style="background:var(--accent)"></i>Energy</span><span class="v">${fmtEnergy(wh)}</span></div>
-        <div><span class="k"><i style="background:#b18cff"></i>CO₂e</span><span class="v">${fmtKg(kg)}</span></div>
-        <div><span class="k"><i style="background:#54c8e8"></i>Water</span><span class="v">${fmtL(L)}</span></div>
+        <div><span class="k"><i style="background:var(--energy)"></i>Energy</span><span class="v">${fmtEnergy(wh)}</span></div>
+        <div><span class="k"><i style="background:var(--co2)"></i>CO₂e</span><span class="v">${fmtKg(kg)}</span></div>
+        <div><span class="k"><i style="background:var(--water)"></i>Water</span><span class="v">${fmtL(L)}</span></div>
       </div>`;
     }
     html += `<div class="snap-card">
@@ -408,7 +408,7 @@ const SRC = {
   xaiApi:'https://docs.x.ai/docs/models',
   mistral:'https://mistral.ai/pricing/',
   ms:'https://www.microsoft.com/en-gb/microsoft-365-copilot/pricing',
-  snow:'https://www.snowflake.com/en/data-cloud/pricing-options/',
+  snow:'https://snowflake.com/legal/creditconsumptiontable',
   gEnergy:'https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference/',
   grid:'https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025',
 };
@@ -445,7 +445,7 @@ function renderSources(){
     ['SuperGrok / Heavy (personal)', `SuperGrok $30/mo (≈Feb 2025, with Grok 3) · Heavy $300/mo (9 Jul 2025). Shown ${fxLine}`, 'VERIFY', aLink(SRC.xai,'xAI')],
     ['Le Chat Pro / Team (Mistral)', `Pro $14.99/mo (Feb 2025) · Team $24.99/user/mo; Enterprise is custom-quoted. EU shows Mistral's € list (same digits, VERIFY); other regions ${fxLine}`, 'SOURCED', aLink(SRC.mistral,'Mistral pricing')],
     ['Plan token allowances', `est. M tokens per ${SW.windowHours}-hour window per plan (Claude Pro ${LT.claudePro.windowMTok} · Max 20× ${LT.claudeMax20.windowMTok} · AI Ultra ${LT.geminiUltra.windowMTok} · full list in factors.js), scaled ≈ with price. 100% usage = ${WPD} maxed windows/day (${SW.gapHours}h gap between windows); rolling/weekly caps can bind first`, 'ASSUMPTION', '(editable — vendors publish no exact limits)'],
-    ['Snowflake credit', `≈$${cred.toFixed(2)}/credit (Enterprise, ${R.label} region) at FX; ≈$3.00 US · ≈$3.60 EU · ≈$3.90 UK; stable`, 'VERIFY', aLink(SRC.snow,'Snowflake')],
+    ['Snowflake credit', `$${cred.toFixed(2)} a Platform Credit (Enterprise, On Demand, ${R.label}) at FX. $3.00 N. Virginia · $3.90 Frankfurt · $4.00 London. Held flat on the chart: today's rate, no sourced history. CoCo and CoWork bill separately in AI Credits: see <a href="snowflake.html">Snowflake AI Cost</a>`, 'SOURCED', aLink(SRC.snow,'Snowflake')],
     ['Standardised prompt', `${TPP} tokens (≈300-token answer + context; editable). Same task for every model so cost &amp; footprint compare like-for-like.`, 'ASSUMPTION', '—'],
     ['Input / output ratio', `Prices blended at <b>${mixIn}/${mixOut}</b> input/output (the ratio control at the top; default 50/50). Historical steps without a sourced in/out pair are locked at 50/50 and flagged in tooltips. Energy &amp; water are per-prompt figures and do not react to the ratio.`, 'SOURCED', '(your setting)'],
     ['API token $ (the "if billed on API" line)', `blended <b>${mixIn}/${mixOut}</b> in/out per model, USD/1M, shown ${fxLine}. `+(ref
@@ -570,6 +570,22 @@ function init(){
   syncMixUI(); syncEnvUI();
 
   const tracks=document.getElementById('tracks');
+
+  // --- Firm-size presets: licence type and counts for both charts ------------
+  // Under 300 people the Business licence applies; above it, the enterprise one.
+  const FIRM = {
+    one:   { type:'list',     n:1,    on:{ copilot:1, gemini:1, claude:1 } },
+    small: { type:'business', n:60,   on:{ 'lt:business':60, claude:20, snowflake:500 } },
+    large: { type:'list',     n:5000, on:{ copilot:5000, claude:500, snowflake:5000 } },
+  };
+  document.getElementById('firm').addEventListener('click', e => {
+    const f = FIRM[e.target.dataset.firm]; if(!f) return;
+    for(const b of e.currentTarget.children) b.classList.toggle('on', b === e.target);
+    for(const [k, s] of Object.entries(SVC)){ s.on = k in f.on; if(s.on) s.qty = f.on[k]; }
+    renderServices(); draw();
+    const set = (id, v, ev) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event(ev, {bubbles:true})); };
+    set('lab-type', f.type, 'change'); set('lab-seats', f.n, 'input');
+  });
 
   tracks.addEventListener('change',e=>{
     const t=e.target;

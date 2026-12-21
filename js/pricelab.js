@@ -251,7 +251,7 @@
         .sort((p,q)=>(x(PTS[q[1]])-x(PTS[q[0]]))-(x(PTS[p[1]])-x(PTS[p[0]])))[0];
       const za=widest(-1), zl=widest(1);
       if(za && x(PTS[za[1]])-x(PTS[za[0]]) > 80)
-        svg.appendChild(txt('lab-zonelab zapi',(x(PTS[za[0]])+x(PTS[za[1]]))/2,H-PB-8,'middle','raw API cheaper'));
+        svg.appendChild(txt('lab-zonelab zapi',(x(PTS[za[0]])+x(PTS[za[1]]))/2,PT+14,'middle','raw API cheaper'));
       if(zl && x(PTS[zl[1]])-x(PTS[zl[0]]) > 80)
         svg.appendChild(txt('lab-zonelab zlic',(x(PTS[zl[0]])+x(PTS[zl[1]]))/2,PT+12,'middle','licence wins'));
     }

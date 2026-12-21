@@ -164,8 +164,12 @@ window.MMURR_DATA = {
                  EU:[['2024-02',28],['2025-02',0],['2025-10',28]] },
       claudeUsd:[['2024-09',50],['2025-11',20]],                     // USD; enterprise w/ bundled tokens → flat seat + usage
     },
-    // Snowflake Enterprise credit, billed in USD by deployment region. Stable.
-    credit: { US:3.00, EU:3.60, UK:3.90 },
+    // Snowflake Enterprise Platform Credit, On Demand, USD (js/data/snowflake.js;
+    // Snowflake consumption table, 18 Dec 2026). Only today's rate is known, so
+    // charts hold it flat. AI features bill separately: see snowflake.html.
+    credit: window.MMURR_SNOW
+      ? { US:MMURR_SNOW.platform.US.enterprise, EU:MMURR_SNOW.platform.EU.enterprise, UK:MMURR_SNOW.platform.UK.enterprise }
+      : { US:3.00, EU:3.90, UK:4.00 },
   },
 
   // Licence types for the decision chart (js/pricelab.js) AND the Blended
@@ -202,49 +206,49 @@ window.MMURR_DATA = {
     list:        { label:'M365 Copilot (E5 add-on) — enterprise list', name:'M365 Copilot', provider:'Microsoft', group:'Enterprise (per licence)',
                    kind:'enterprise', seatKey:'list', discount:true, lagDays:42, lineage:'oa:auto', basketDup:true, pricing_mode:'regional_list',
                    models:['oa:auto','oa:think','oa:mini','an:sonnet','an:opus'] },
-    frontierE7:  { label:'E7 Frontier Suite — early access', name:'E7 Frontier Suite', provider:'Microsoft', color:'#f2d38c', group:'Enterprise (per licence)',
+    frontierE7:  { label:'E7 Frontier Suite — early access', name:'E7 Frontier Suite', provider:'Microsoft', color:'#E0A92E', group:'Enterprise (per licence)',
                    kind:'enterprise', seatKey:'frontierE7', lagDays:0, lineage:'oa:auto', pricing_mode:'regional_list',
                    models:['oa:auto','oa:think','oa:mini','an:sonnet','an:opus'] },
-    business:    { label:'Business + Copilot — ≤300 employees', name:'Business + Copilot', provider:'Microsoft', color:'#c9973f', group:'Enterprise (per licence)',
+    business:    { label:'Business + Copilot — ≤300 employees', name:'Business + Copilot', provider:'Microsoft', color:'#8A6D00', group:'Enterprise (per licence)',
                    kind:'enterprise', seatKey:'business', lagDays:42, lineage:'oa:auto', pricing_mode:'regional_list',
                    models:['oa:auto','oa:think','oa:mini','an:sonnet','an:opus'] },
     gemEnterprise:{ label:'Gemini Enterprise — per licence', name:'Gemini Enterprise', provider:'Google', group:'Enterprise (per licence)',
                    kind:'enterprise', seatKey:'geminiEnt', lagDays:0, lineage:'gm:flash', basketDup:true, pricing_mode:'regional_list',
                    models:['gm:flash','gm:pro'] },
-    chatgptPlus: { label:'ChatGPT Plus — personal', name:'ChatGPT Plus', provider:'OpenAI', color:'#9fd0ff', group:'Personal & team subscriptions',
+    chatgptPlus: { label:'ChatGPT Plus — personal', name:'ChatGPT Plus', provider:'OpenAI', color:'#2F78B0', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2023-02',20]], lagDays:0, lineage:'oa:auto', windowMTok:0.5, pricing_mode:'regional_list',
                    local:{ UK:[['2023-02',20]] },                        // fixed ≈£20 incl VAT at UK checkout (SOURCED)
                    models:['oa:auto','oa:think','oa:mini'] },
-    claudePro:   { label:'Claude Pro — personal', name:'Claude Pro', provider:'Anthropic', color:'#3fb489', group:'Personal & team subscriptions',
+    claudePro:   { label:'Claude Pro — personal', name:'Claude Pro', provider:'Anthropic', color:'#3E9C78', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2023-09',20]], lagDays:0, lineage:'an:sonnet', windowMTok:0.5, pricing_mode:'usd_fx',
                    models:['an:haiku','an:sonnet','an:opus','an:fable'] },
-    claudeMax5:  { label:'Claude Max 5× — personal', name:'Claude Max 5×', provider:'Anthropic', color:'#8fe3c4', group:'Personal & team subscriptions',
+    claudeMax5:  { label:'Claude Max 5× — personal', name:'Claude Max 5×', provider:'Anthropic', color:'#6FB39A', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2025-04',100]], lagDays:0, lineage:'an:sonnet', windowMTok:2.5, pricing_mode:'usd_fx',
                    models:['an:haiku','an:sonnet','an:opus','an:fable'] },
-    claudeMax20: { label:'Claude Max 20× — personal', name:'Claude Max 20×', provider:'Anthropic', color:'#2e8f6f', group:'Personal & team subscriptions',
+    claudeMax20: { label:'Claude Max 20× — personal', name:'Claude Max 20×', provider:'Anthropic', color:'#0E5A41', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2025-04',200]], lagDays:0, lineage:'an:opus',  windowMTok:10, pricing_mode:'usd_fx',
                    models:['an:haiku','an:sonnet','an:opus','an:fable'] },
-    geminiPro:   { label:'Google AI Pro — personal', name:'Google AI Pro', provider:'Google', color:'#d3b3ff', group:'Personal & team subscriptions',
+    geminiPro:   { label:'Google AI Pro — personal', name:'Google AI Pro', provider:'Google', color:'#A07CC0', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2024-02',19.99]], lagDays:0, lineage:'gm:pro', windowMTok:0.5, pricing_mode:'regional_list',
                    local:{ UK:[['2024-02',18.99]] },                     // gemini.google UK list (SOURCED Jul 2026)
                    models:['gm:flash','gm:pro'] },
                    // Google One AI Premium (Feb 2024) → renamed Google AI Pro (Apr 2026); price held
-    geminiUltra: { label:'Google AI Ultra — personal', name:'Google AI Ultra', provider:'Google', color:'#9a6cf0', group:'Personal & team subscriptions',
+    geminiUltra: { label:'Google AI Ultra — personal', name:'Google AI Ultra', provider:'Google', color:'#5B2F80', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2025-05',249.99],['2026-05',200]], lagDays:0, lineage:'gm:pro', windowMTok:6, pricing_mode:'regional_list',
                    local:{ UK:[['2025-05',234.99],['2026-05',189.99]] },  // £189.99 now SOURCED; £234.99 launch VERIFY
                    models:['gm:flash','gm:pro'] },
                    // top tier shown; the 5× Ultra tier (£79.99/$100, May 2026) is not modelled
-    grokSuper:   { label:'SuperGrok (xAI) — personal', name:'SuperGrok', provider:'xAI', color:'#e8e8e8', group:'Personal & team subscriptions',
+    grokSuper:   { label:'SuperGrok (xAI) — personal', name:'SuperGrok', provider:'xAI', color:'#7C9086', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2025-02',30]], lagDays:0, lineage:'xa:grok', windowMTok:0.6, pricing_mode:'usd_fx',
                    models:['xa:grok'] },
-    grokHeavy:   { label:'SuperGrok Heavy (xAI) — personal', name:'SuperGrok Heavy', provider:'xAI', color:'#9aa3b2', group:'Personal & team subscriptions',
+    grokHeavy:   { label:'SuperGrok Heavy (xAI) — personal', name:'SuperGrok Heavy', provider:'xAI', color:'#41564C', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2025-07',300]], lagDays:0, lineage:'xa:grok', windowMTok:6, pricing_mode:'usd_fx',
                    models:['xa:grok'] },
-    mistralPro:  { label:'Le Chat Pro (Mistral) — personal', name:'Le Chat Pro', provider:'Mistral', color:'#ff9d45', group:'Personal & team subscriptions',
+    mistralPro:  { label:'Le Chat Pro (Mistral) — personal', name:'Le Chat Pro', provider:'Mistral', color:'#B83A06', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2025-02',14.99]], lagDays:0, lineage:'mi:large', windowMTok:0.4, pricing_mode:'usd_fx',
                    local:{ EU:[['2025-02',14.99]] },                     // EUR toggle on mistral.ai (VERIFY €)
                    models:['mi:large'] },
-    mistralTeam: { label:'Le Chat Team (Mistral) — per user', name:'Le Chat Team', provider:'Mistral', color:'#ffbf80', group:'Personal & team subscriptions',
+    mistralTeam: { label:'Le Chat Team (Mistral) — per user', name:'Le Chat Team', provider:'Mistral', color:'#D9743F', group:'Personal & team subscriptions',
                    kind:'subscription', usd:[['2025-05',24.99]], lagDays:0, lineage:'mi:large', windowMTok:0.4, pricing_mode:'usd_fx',
                    local:{ EU:[['2025-05',24.99]] },                     // EUR toggle on mistral.ai (VERIFY €)
                    models:['mi:large'] },
@@ -381,17 +385,17 @@ window.MMURR_DATA = {
     // seatRule: 'regional' = region's own-currency list; 'fx' = USD list × FX anchor.
     // lineage: which models.axis entry prices the "same task on raw API" line + footprint.
     services: {
-      copilot:  { name:'M365 Copilot',       provider:'Microsoft', billing:'seat',    color:'#e0b341', lineage:'oa:auto',  seatRule:'regional', seatKey:'copilot',  defaultQty:1000, pricing_mode:'regional_list' },
-      gemini:   { name:'Gemini (enterprise)',provider:'Google',    billing:'seat',    color:'#b98cff', lineage:'gm:flash', seatRule:'regional', seatKey:'gemini',   defaultQty:70, pricing_mode:'regional_list' },
-      claude:   { name:'Claude (enterprise)',provider:'Anthropic', billing:'seat',    color:'#5bd1a6', lineage:'an:sonnet',seatRule:'fx',       seatKey:'claudeUsd',defaultQty:50, usageAddon:true, pricing_mode:'usd_fx' },
-      snowflake:{ name:'Snowflake (Enterprise)', provider:'Snowflake', billing:'credits', color:'#7db7ff', defaultQty:5000, pricing_mode:'usd_metered' },
+      copilot:  { name:'M365 Copilot',       provider:'Microsoft', billing:'seat',    color:'#C99700', lineage:'oa:auto',  seatRule:'regional', seatKey:'copilot',  defaultQty:1000, pricing_mode:'regional_list' },
+      gemini:   { name:'Gemini (enterprise)',provider:'Google',    billing:'seat',    color:'#7B4E9E', lineage:'gm:flash', seatRule:'regional', seatKey:'gemini',   defaultQty:70, pricing_mode:'regional_list' },
+      claude:   { name:'Claude (enterprise)',provider:'Anthropic', billing:'seat',    color:'#1B7F5C', lineage:'an:sonnet',seatRule:'fx',       seatKey:'claudeUsd',defaultQty:50, usageAddon:true, pricing_mode:'usd_fx' },
+      snowflake:{ name:'Snowflake (Enterprise)', provider:'Snowflake', billing:'credits', color:'#5BA3CF', defaultQty:5000, pricing_mode:'usd_metered' },
     },
     // Single-sourced "what changed over time" copy, surfaced in the page dropdowns + sources.
     notes: {
       copilot:'Microsoft prices Copilot per market (US $30 · UK £24.70 · EU €28.10 list, enterprise add-on) and has held it since Nov 2023. The ≤300-seat Business SKU was cut $30→$21 on 1 Dec 2025; from Jul 2026 Copilot bundles into premium licences.',
       gemini:'Google’s seat price has churned: a $20/$30 Workspace add-on (2024) → folded into Workspace and the standalone add-on discontinued (Jan–Mar 2025, base plans +~17%) → relaunched as Gemini Enterprise at $30/seat (US; ~£25 UK · ~€28 EU) on 9 Oct 2025.',
       claude:'Anthropic prices in USD worldwide — a UK/EU card converts at transaction time, so Claude is shown FX-converted. Enterprise moved from high seat fees with bundled tokens (≈$40–200/seat) to a flat $20/seat + usage at API rates (renewals from Nov 2025; default for new agreements by Feb 2026).',
-      snowflake:'Snowflake Enterprise credits are billed in USD by deployment region — ≈$3.00 (US-East) · ≈$3.60 (EU/Frankfurt) · ≈$3.90 (UK/London). Rates have held steady across the period.',
+      snowflake:'Snowflake Enterprise credits are billed in USD by deployment region — $3.00 (N. Virginia) · $3.90 (Frankfurt) · $4.00 (London), On Demand. The chart holds today’s rate flat because we have no sourced history. CoCo and CoWork bill in separate AI Credits.',
       prompt:'One standardised business prompt is assumed for every model (≈300-token answer + context ≈ 1,500 tokens). Cost = tokens × the model’s $/token; energy uses vendor per-prompt disclosures (Gemini 0.24 Wh, Copilot/GPT backend 0.31 Wh; Anthropic per-query Wh is a labelled assumption). The same task lets you compare model efficiency as the engine under each licence changes.',
     },
   },
@@ -516,13 +520,27 @@ if(['localhost','127.0.0.1',''].includes(location.hostname)){
   }
 }
 
-// --- "Data as of" stamp -------------------------------------------------------
-// Any element with [data-asof] gets the dates of the Action-refreshed feeds, so a
-// visitor can see how fresh the numbers are without opening the sources table.
+// --- Title block: what a page's numbers were last checked against ------------
+// <p data-asof="prices,models"> lists what that page depends on. Fetched and
+// checked are different things: a robot fetches prices every week, but only a
+// person checks that the right models are on the list. Update MMURR_CHECKED when
+// you have done that, not when a file changes.
+window.MMURR_CHECKED = { models:'2026-11-16', local:'2026-11-16', cost:'2026-11', grid:'2026-07', uk:'2026-09-29' };
 document.addEventListener('DOMContentLoaded', function(){
-  const ref = window.MMURR_API_PRICES, F = window.MMURR_FX, bits = [];
-  if(ref && ref.fetched) bits.push(`API prices ${ref.fetched}`);
-  if(F && F.months && F.months.length) bits.push(`GBP/USD FX to ${F.months[F.months.length-1]}`);
-  if(!bits.length) return;
-  document.querySelectorAll('[data-asof]').forEach(el => { el.textContent = 'Data as of: ' + bits.join(' · '); });
+  const ref = window.MMURR_API_PRICES, F = window.MMURR_FX, SN = window.MMURR_SNOW, C = MMURR_CHECKED;
+  const day = s => { const [y,m,d] = s.split('-').map(Number);
+    return new Date(y, m-1, d||1).toLocaleDateString('en-GB', d ? {day:'numeric',month:'short',year:'numeric'} : {month:'short',year:'numeric'}); };
+  const ALL = {
+    prices: ref && ['API prices fetched', ref.fetched],
+    models: ['Model list checked', C.models],
+    snow:   SN && ['Snowflake rates checked', SN.checked],
+    fx:     F && ['Exchange rate', F.months[F.months.length-1]],
+    local:  ['Open models checked', C.local],
+    cost:   ['Cost inputs checked', C.cost],
+    uk:     ['UK figures checked', C.uk],
+    grid:   ['Site lists checked', C.grid],
+  };
+  document.querySelectorAll('[data-asof]').forEach(el => {
+    el.innerHTML = el.dataset.asof.split(',').map(k => ALL[k]).filter(Boolean).map(([l, d]) => `<span>${l}<b>${day(d)}</b></span>`).join('');
+  });
 });

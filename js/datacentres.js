@@ -40,9 +40,9 @@ function drawCap(){
     label:'UK data-centre capacity, installed and announced, 2015 to 2037',
     labels:CAP_YEARS, yTitle:'Cumulative capacity', yFmt:v=>+v.toFixed(1)+' GW',
     series:[
-      {name:'Installed / on-track', data:CAP_INSTALLED, color:'#5bd1a6', area:true, points:true, spanGaps:true},
-      {name:'Full announced pipeline', data:CAP_PIPELINE, color:'#7db7ff', dash:true, points:true, spanGaps:true},
-      {name:'Government 2030 target', data:CAP_YEARS.map(y=> y==='2030'?GOV_TARGET:null), color:'#e0b341', line:false, marker:'diamond'},
+      {name:'Installed / on-track', data:CAP_INSTALLED, color:'#2F78B0', area:true, points:true, spanGaps:true},
+      {name:'Full announced pipeline', data:CAP_PIPELINE, color:'#7B4E9E', dash:true, points:true, spanGaps:true},
+      {name:'Government 2030 target', data:CAP_YEARS.map(y=> y==='2030'?GOV_TARGET:null), color:'#A3262A', line:false, marker:'diamond'},
     ],
   });
 }
@@ -71,8 +71,8 @@ function calc(){
     <div class="outrow"><span class="k">Construction embodied (one-time)</span><span class="v">${t(constructionT)}</span></div>
     <div class="outrow"><span class="k">Hardware embodied (per year, amortised)</span><span class="v">${t(hardwareT)}</span></div>
     <div class="outrow"><span class="k">Operational (per year)</span><span class="v">${t(operationalT)}</span></div>
-    <div class="outrow"><span class="k">Total annual CO₂e</span><span class="v" style="color:var(--warn)">${t(annualT)}</span></div>
-    <div class="outrow"><span class="k">Water (per year)</span><span class="v" style="color:var(--link)">${L(waterLyr)}</span></div>`;
+    <div class="outrow"><span class="k">Total annual CO₂e</span><span class="v" style="color:var(--co2-t)">${t(annualT)}</span></div>
+    <div class="outrow"><span class="k">Water (per year)</span><span class="v" style="color:var(--water-t)">${L(waterLyr)}</span></div>`;
   $('ctx').textContent =
     `At ${GW} GW and ${(load*100).toFixed(0)}% load, annual running emissions ≈ ${t(annualT)} CO₂e `+
     `(${km>=1e9 ? (km/1e9).toFixed(1)+' billion' : (km/1e6).toFixed(0)+' million'} car-km), plus a one-off ${t(constructionT)} to build the shells. `+
@@ -139,8 +139,8 @@ function drawDemand(){
     label:'NESO data-centre electricity demand against the ceiling of NESO connected capacity, 2023 to 2030',
     labels:DEMAND_YEARS, yTitle:'TWh / year', yFmt:v=>+v.toFixed(1)+' TWh',
     series:[
-      {name:'Ceiling: NESO connected capacity × 8,760 h', data:ceiling, color:'#7db7ff', dash:true, points:true, spanGaps:true},
-      {name:'NESO data-centre demand forecast', data:NESO_TWH, color:'#5bd1a6', points:true},
+      {name:'Ceiling: NESO connected capacity × 8,760 h', data:ceiling, color:'#12261F', dash:true, points:true, spanGaps:true},
+      {name:'NESO data-centre demand forecast', data:NESO_TWH, color:'#B83A06', points:true},
     ],
     tipExtra:i => NESO_GW[i] == null ? null
       : `${NESO_GW[i]} GW connected · implied load factor ${(NESO_TWH[i]/ceiling[i]).toFixed(2)}`,
@@ -155,8 +155,8 @@ function drawScope2(){
     label:'Scope 2 emissions, location-based versus market-based, Microsoft and Google',
     labels:S.rows.map(r=>r.vendor), yTitle:'Scope 2, latest reporting year (Mt CO₂e)', yFmt:v=>+v.toFixed(1)+' Mt',
     series:[
-      {name:'Location-based (grid average)', data:S.rows.map(r=>r.location), color:'#b18cff'},
-      {name:'Market-based (after certificates)', data:S.rows.map(r=>r.market), color:'#5bd1a6'},
+      {name:'Location-based (grid average)', data:S.rows.map(r=>r.location), color:'#C99700'},
+      {name:'Market-based (after certificates)', data:S.rows.map(r=>r.market), color:'#7C9086'},
     ],
     tipExtra:i=>{ const r=S.rows[i]; return `${r.year} · certificates & PPAs net off ${(r.location-r.market).toFixed(1)} Mt`; },
     height:260,
@@ -168,8 +168,8 @@ function init(){
   drawCap();
   drawDemand();
   drawScope2();
-  heat('heatNow', CLUSTERS_NOW, '#5bd1a6');
-  heat('heatPlan', CLUSTERS_PLAN, '#ff6b57');
+  heat('heatNow', CLUSTERS_NOW, '#2F78B0');
+  heat('heatPlan', CLUSTERS_PLAN, '#7B4E9E');
   applyRegion();                        // sets grid/water from region, then calc()
   MMURR_REGION.onChange(applyRegion);
   document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('input',calc));

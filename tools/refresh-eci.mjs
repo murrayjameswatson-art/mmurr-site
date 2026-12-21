@@ -16,9 +16,10 @@ const text = local ? readFileSync(local, 'utf8') : await fetch(SOURCE).then(r =>
 const parse = line => [...line.matchAll(/("([^"]*)"|[^,]*)(,|$)/g)].slice(0, -1).map(m => m[2] ?? m[1]);
 const [head, ...lines] = text.trim().split(/\r?\n/);
 const cols = parse(head).map(h => h.trim().toLowerCase());
-const pick = (...names) => { const i = cols.findIndex(c => names.some(n => c === n)); if (i < 0) throw new Error(`no column ${names[0]} in: ${cols.join(', ')}`); return i; };
-const C = { name:pick('model','display name','model name','name'), date:pick('date','release date','model release date'), eci:pick('eci','eci score','score'),
-            lo:pick('ci_low','eci ci low','ci low','lower'), hi:pick('ci_high','eci ci high','ci high','upper') };
+// first name in the list that exists wins, so 'display name' beats the internal 'model' id
+const pick = (...names) => { const i = names.map(n => cols.indexOf(n)).find(i => i >= 0) ?? -1; if (i < 0) throw new Error(`no column ${names[0]} in: ${cols.join(', ')}`); return i; };
+const C = { name:pick('display name','model'), date:pick('date'), eci:pick('eci'),
+            lo:pick('eci_ci_low','ci_low'), hi:pick('eci_ci_high','ci_high') };
 const clean = s => String(s).replace(/[<>&"\\]/g, '').trim().slice(0, 60);      // names reach the page: keep them plain
 const num = s => { const v = parseFloat(s); return Number.isFinite(v) ? +v.toFixed(2) : null; };
 const rows = lines.map(parse).map(r => [clean(r[C.name]), String(r[C.date]).slice(0, 10), num(r[C.eci]), num(r[C.lo]), num(r[C.hi])])

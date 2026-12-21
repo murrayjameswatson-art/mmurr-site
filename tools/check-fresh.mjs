@@ -35,5 +35,9 @@ for (const [name, date, score] of w.MMURR_ECI.rows)
   if (score >= top - 6 && days(date) <= 120 && !known.has(name) && !/ Pro$/.test(name))
     out.push(`Epoch's index has **${name}** (${date}, ${score}) and the model history doesn't. Add it to js/data/evolution.js with its launch price.`);
 
+const scored = new Set(w.MMURR_ECI.rows.map(r => r[0]));
+const lost = w.MMURR_EVO.models.filter(m => !scored.has(m[0]) && days(m[2]) > 45).map(m => m[0]);
+if (lost.length) out.push(`No index score matches these names in js/data/evolution.js, so they are missing from the charts: ${lost.join(', ')}. Epoch may have renamed them.`);
+
 console.log(out.length ? out.map(x => '- [ ] ' + x).join('\n') : 'Nothing is overdue.');
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `count=${out.length}\n`);

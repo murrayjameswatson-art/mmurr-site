@@ -8,6 +8,7 @@
            read 21 December 2026
      'v' = retired model, launch price from the public record at the time, not
            re-checked against a live page
+   A null price means it is not on general sale: it counts for capability only.
    TO ADD A MODEL: one line here, plus its step in js/factors.js if it replaces
    one the calculator uses. tools/check-fresh.mjs opens an issue when Epoch's
    index holds a new top model that is missing from this list.
@@ -79,6 +80,7 @@ window.MMURR_EVO = {
     ['GPT-6.3 Astra','OpenAI','2026-12-11',8,40,'s'],
     ['Claude Opus 5.6','Anthropic','2026-12-21',4,20,'s'],
     ['Claude Sonnet 5.6','Anthropic','2026-12-21',2,10,'s'],
+    ['GPT-Ada','OpenAI','2026-12-21',null,null,'s','Selected companies only. No public price'],
   ],
 
   // When each stopped being sold on the maker's own API. From the deprecation pages of

@@ -5,7 +5,7 @@
    dated at "since" (the first refresh that saw it). Absent file / absent key →
    factors.js anchors are used unchanged. */
 window.MMURR_API_PRICES = {
-  "fetched": "2026-12-15",
+  "fetched": "2026-12-21",
   "source": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
   "models": {
     "oa:auto": {
@@ -76,7 +76,7 @@ window.MMURR_API_PRICES = {
       "n": 25
     },
     "DeepSeek": {
-      "in": 1.67,
+      "in": 1.705,
       "out": 3.48,
       "n": 22
     },
@@ -101,9 +101,9 @@ window.MMURR_API_PRICES = {
       "n": 2
     },
     "Google": {
-      "in": 0.145,
+      "in": 0.14,
       "out": 0.4,
-      "n": 12
+      "n": 13
     },
     "MiniMax": {
       "in": 0.3,
@@ -151,6 +151,8 @@ window.MMURR_API_PRICES = {
     "gemini/gemini-3.8-flash",
     "gemini/gemini-4-argon",
     "gemini/gemini-4-carbon",
+    "gemini/gemini-4-helium",
+    "gemini/gemini-4-helium-eap",
     "gemini/gemini-4-hydrogen",
     "gemini/gemini-4-neon",
     "gpt-3.5-turbo",
@@ -183,15 +185,18 @@ window.MMURR_API_PRICES = {
     "gpt-6-astra",
     "gpt-6-astra-healthcare",
     "gpt-6-luna",
+    "gpt-6-luna-healthcare",
     "gpt-6-sol",
     "gpt-6.1-sol",
     "gpt-6.1-sol-healthcare",
     "gpt-6.1-terra",
+    "gpt-6.1-terra-healthcare",
     "gpt-6.2-astra",
     "gpt-6.2-astra-healthcare",
     "gpt-6.2-sol",
     "gpt-6.2-sol-healthcare",
     "gpt-6.3-astra",
+    "gpt-6.3-astra-healthcare",
     "mistral/mistral-large-3",
     "mistral/mistral-large-4",
     "mistral/mistral-large-4-0",

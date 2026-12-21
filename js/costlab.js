@@ -18,12 +18,12 @@
 
   // --- layers (draw order) + display meta -----------------------------------
   const LAYERS = [
-    ['silicon','Silicon depreciation','cl-silicon','#7db7ff','phys'],
-    ['facility','Facility / cooling','cl-facility','#5bd1a6','phys'],
-    ['energy','Electricity','cl-energy','#54c8e8','phys'],
-    ['network','Network / host','cl-network','#9aa3b2','phys'],
-    ['training','Amortised training','cl-training','#e0b341','soft'],
-    ['rnd','R&D / experiments','cl-rnd','#ff6b57','soft'],
+    ['silicon','Silicon depreciation','cl-silicon','#2F78B0','phys'],
+    ['facility','Facility / cooling','cl-facility','#1B7F5C','phys'],
+    ['energy','Electricity','cl-energy','#B83A06','phys'],
+    ['network','Network / host','cl-network','#7C9086','phys'],
+    ['training','Amortised training','cl-training','#C99700','soft'],
+    ['rnd','R&D / experiments','cl-rnd','#7B4E9E','soft'],
   ];
 
   // --- state ----------------------------------------------------------------
@@ -153,9 +153,9 @@
     const line=(sel,cls)=>{ let d=''; rows.forEach((r,i)=> d+=(i?'L':'M')+x(i)+' '+y(sel(r))); svg.appendChild(el('path',{class:'cm-serie '+cls,d})); };
     line(r=>r.physical,'cm-serie-phys'); line(r=>r.total,'cm-serie-total');
     rows.forEach((r,i)=>{
-      svg.appendChild(el('circle',{class:'cm-dot',cx:x(i),cy:y(r.total),r:3.5,fill:'#e8eaed'}));
-      svg.appendChild(el('circle',{class:'cm-dot',cx:x(i),cy:y(r.physical),r:3,fill:'#7db7ff'}));
-      svg.appendChild(txt('cm-barlab',x(i)+(i||W>=560?0:6),y(r.total)-9,i||W>=560?'middle':'start',usd(r.total)));
+      svg.appendChild(el('circle',{class:'cm-dot',cx:x(i),cy:y(r.total),r:3.5,fill:'#12261F'}));
+      svg.appendChild(el('circle',{class:'cm-dot',cx:x(i),cy:y(r.physical),r:3,fill:'#2F78B0'}));
+      svg.appendChild(txt('cm-barlab',x(i)+(i?0:7),y(r.total)-9,i?'middle':'start',usd(r.total)));
     });
   }
 

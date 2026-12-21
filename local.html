@@ -19,15 +19,15 @@
 <body>
 <div class="wrap">
 
+  <div class="site"><a class="site-mark" href="./">mmurr.ai</a><nav aria-label="Site"><a href="snowflake.html">Snowflake cost</a><a href="prices.html">Impact calculator</a><a href="local.html" aria-current="page">Run it locally</a><a href="costmodel.html">Cost to serve</a><a href="datacentres.html">Data centres</a><a href="handbook.html">Handbook</a><a href="agentic-research/">Agents</a></nav></div>
+
   <header class="top">
     <div>
       <h1>Run It Locally</h1>
       <p class="sub">What it takes to run open-weight AI models on your own hardware, and when that beats buying them as
         a service.</p>
-      <p class="sub asof" data-asof></p>
+      <p class="asof" data-asof="prices,local,fx"></p>
     </div>
-    <div><a class="back" href="prices.html">Impact Calculator</a> · <a class="back" href="costmodel.html">Cost-of-Service Model</a> ·
-      <a class="back" href="index.html">← mmurr.ai</a></div>
   </header>
 
   <div class="panel">
@@ -79,7 +79,7 @@
   <h2>Choose a model</h2>
   <div class="panel">
     <label class="f" for="lm-model">Open-weight model</label>
-    <select id="lm-model" style="width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:8px 10px;font-size:.9rem"></select>
+    <select id="lm-model"></select>
     <div class="lm-strip" id="lm-facts"></div>
     <p class="sub" id="lm-source" style="margin-top:8px"></p>
     <p class="sub" style="margin-top:10px">Mixture-of-Experts models have different total and active parameter counts:
@@ -199,6 +199,7 @@
 
 <script src="js/data/api-prices.js"></script>
 <script src="js/data/fx-history.js"></script>
+<script src="js/data/snowflake.js"></script>
 <script src="js/factors.js"></script>
 <script src="js/cost-model.js"></script>
 <script src="js/region.js"></script>

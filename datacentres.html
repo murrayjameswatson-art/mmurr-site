@@ -19,13 +19,15 @@
 <body>
 <div class="wrap">
 
+  <div class="site"><a class="site-mark" href="./">mmurr.ai</a><nav aria-label="Site"><a href="snowflake.html">Snowflake cost</a><a href="prices.html">Impact calculator</a><a href="local.html">Run it locally</a><a href="costmodel.html">Cost to serve</a><a href="datacentres.html" aria-current="page">Data centres</a><a href="handbook.html">Handbook</a><a href="agentic-research/">Agents</a></nav></div>
+
   <header class="top">
     <div>
       <h1>UK Data Centres</h1>
       <p class="sub">Where the UK's data-centre capacity is being built, and the carbon, water and hardware cost of
         building and running it.</p>
+      <p class="asof" data-asof="uk,grid"></p>
     </div>
-    <div><a class="back" href="handbook.html">Impact Handbook</a> · <a class="back" href="index.html">← mmurr.ai</a></div>
   </header>
 
   <div id="region-bar"></div>
@@ -109,9 +111,9 @@
       <button type="button" data-f="all" class="on">All sites</button>
       <button type="button" data-f="ai">AI-flagged</button>
     </div>
-    <div class="map-legend"><span><i style="background:#5bd1a6"></i>operational</span>
-      <span><i style="background:#e0b341"></i>under construction</span>
-      <span><i style="background:none;border:1.5px solid #9aa3b2"></i>announced</span></div>
+    <div class="map-legend"><span><i style="background:#12261F"></i>operational</span>
+      <span><i style="background:#B83A06"></i>under construction</span>
+      <span><i style="background:none;border:1.5px solid #12261F"></i>announced</span></div>
     <div class="mapbox" id="ukMap"></div>
     <p class="note" id="ukMapNote"></p>
   </div>
@@ -202,6 +204,7 @@
 </div>
 
 <script src="js/data/fx-history.js"></script>
+<script src="js/data/snowflake.js"></script>
 <script src="js/factors.js"></script>
 <script src="js/data/scope2.js"></script>
 <script src="js/data/maps.js"></script>

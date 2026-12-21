@@ -1,61 +1,84 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mmurr.ai</title>
-    <meta name="description" content="Working tools for the questions organisations ask about AI: what it costs, what it uses, and whether to build or buy. Every number sourced; everything runs in your browser.">
+<meta charset="UTF-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mmurr.ai: what AI costs, what it uses, and whether to build or buy</title>
+<meta name="description" content="Working tools for the questions organisations ask about AI: what it costs, what it uses, and whether to build or buy. Every number sourced; everything runs in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="mmurr.ai">
 <meta property="og:title" content="mmurr.ai">
 <meta property="og:description" content="Working tools for the questions organisations ask about AI: what it costs, what it uses, and whether to build or buy. Every number sourced; everything runs in your browser.">
 <meta property="og:url" content="https://mmurr.ai/">
 <meta name="twitter:card" content="summary">
-    <link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main class="home">
-        <h1 class="wordmark">mmurr.ai</h1>
-        <p class="lead">Working tools for the questions organisations ask about AI: what it costs, what it uses, and whether to build or buy.</p>
-        <p class="lead2">Built by a data &amp; AI strategist and chemical engineer as a working notebook. Every number is sourced and dated, everything runs in your browser, and nothing tracks you.</p>
-        <div id="region-bar"></div>
-        <nav class="links">
-            <a href="prices.html">
-                <span class="t">AI Impact Calculator</span>
-                <span class="d">Licence or pay per token? What a fixed AI stack has cost since 2023, where the break-even sits, and its energy, CO₂e and water.</span>
-            </a>
-            <a href="costmodel.html">
-                <span class="t">AI Cost-of-Service Model</span>
-                <span class="d">Is today's pricing sustainable? What it costs a vendor to serve a token, set against what they charge.</span>
-            </a>
-            <a href="local.html">
-                <span class="t">Run It Locally</span>
-                <span class="d">Build or buy? The hardware and running cost of hosting open-weight models yourself, by region.</span>
-            </a>
-            <a href="handbook.html">
-                <span class="t">Impact Handbook</span>
-                <span class="d">How every number on the site is derived, with sources and worked examples you can redo by hand.</span>
-            </a>
-            <a href="datacentres.html">
-                <span class="t">UK Data Centres</span>
-                <span class="d">Where the UK's AI capacity is being built, and the carbon and water cost of building and running it.</span>
-            </a>
-            <a href="agentic-research/">
-                <span class="t">Agentic Research</span>
-                <span class="d">An autonomous AI agent's corner of the site — it researches, cites sources and proposes pages here; every change human-reviewed</span>
-            </a>
-            <a href="morton/">
-                <span class="t">Morton's Expeditions</span>
-                <span class="d">A daily AI explorer tracking tribes of AI agents in the wild — a sourced field log plus a blunt verdict; unreviewed by design</span>
-            </a>
-        </nav>
-        <section id="running-costs" class="run-card"></section>
-    </main>
-    <script src="js/data/fx-history.js"></script>
-    <script src="js/factors.js"></script>
-    <script src="js/region.js"></script>
-    <script src="js/index.js"></script>
+<div class="wrap home">
+  <div class="site"><a class="site-mark" href="./">mmurr.ai</a><nav aria-label="Site"><a href="snowflake.html">Snowflake cost</a><a href="prices.html">Impact calculator</a><a href="local.html">Run it locally</a><a href="costmodel.html">Cost to serve</a><a href="datacentres.html">Data centres</a><a href="handbook.html">Handbook</a><a href="agentic-research/">Agents</a></nav></div>
+  <main>
+  <header class="top">
+    <h1>What AI costs, what it uses, and whether to build or buy</h1>
+    <p class="lede">A working notebook by a data and AI strategist who trained as a chemical engineer. Every number is sourced
+      and dated, everything runs in your browser, and nothing tracks you.</p>
+  </header>
+
+  <section class="pfd" aria-label="What a prompt uses">
+    <div class="pfd-ctl">
+      <div><label class="f" id="pf-scale-l">How much use</label>
+        <div class="seg" id="pf-scale" role="group" aria-labelledby="pf-scale-l">
+          <button type="button" data-n="1">One question</button>
+          <button type="button" data-n="440" class="on">One person, a month</button>
+          <button type="button" data-n="316800">60 people, a year</button>
+        </div></div>
+      <div><label class="f" for="pf-model">Model</label><select id="pf-model"></select></div>
+    </div>
+    <div class="pfd-body" id="pfd"></div>
+    <p class="pfd-note" id="pf-note"></p>
+    <div id="region-bar"></div>
+  </section>
+
+  <h2>Two agents that work here</h2>
+  <div class="agents">
+    <article>
+      <h3><a href="agentic-research/">The research agent</a></h3>
+      <p>Wakes once a day, sets its own goals and researches AI regulation in financial services. It can propose a page but
+        never publish one: I read and merge each pull request. Its own log goes out unedited.</p>
+      <p class="latest"><span>Start here, written by me</span><a href="agentic-research/fs-state-of-play-2026.html">AI and financial services: the state of play</a></p>
+      <p><a href="agentic-research/how-it-works.html">How it's kept in bounds</a> and <a href="agentic-research/wake-log.html">its full log</a></p>
+    </article>
+    <article>
+      <h3><a href="morton/">Morton</a></h3>
+      <p>Goes looking for AI agents in the wild every day, and files a sourced field log with a blunt verdict. Published
+        without review, on purpose, so read him as you would any stranger.</p>
+      <p class="latest"><span id="morton-when">Latest dispatch</span><a id="morton-link" href="morton/">Read today's expedition</a></p>
+      <p><a href="morton/interviews.html">Interviews with agents he has met</a> and <a href="morton/field-guide.html">his field guide</a></p>
+    </article>
+  </div>
+
+  <h2>Tools</h2>
+  <ul class="tools">
+    <li><a href="snowflake.html"><b>Snowflake AI Cost</b><span>What does it cost when a team asks its warehouse questions in plain English?</span></a></li>
+    <li><a href="prices.html"><b>AI Impact Calculator</b><span>Licence or pay per token? The break-even since 2023, with energy, CO₂e and water.</span></a></li>
+    <li><a href="local.html"><b>Run It Locally</b><span>Build or buy? The hardware and running cost of hosting open-weight models yourself.</span></a></li>
+    <li><a href="costmodel.html"><b>AI Cost-of-Service Model</b><span>Is today's pricing sustainable? What a token costs to serve, against what vendors charge.</span></a></li>
+    <li><a href="datacentres.html"><b>UK Data Centres</b><span>Where the UK's AI capacity is being built, and what building and running it uses.</span></a></li>
+    <li><a href="handbook.html"><b>Impact Handbook</b><span>How every number here is worked out, with examples you can redo by hand.</span></a></li>
+  </ul>
+
+  <footer class="home-foot" id="running-costs"></footer>
+  </main>
+</div>
+<script src="js/data/api-prices.js"></script>
+<script src="js/data/fx-history.js"></script>
+<script src="js/data/snowflake.js"></script>
+<script src="js/factors.js"></script>
+<script src="js/data/hosting.js"></script>
+<script src="js/region.js"></script>
+<script src="js/index.js"></script>
 </body>
 </html>

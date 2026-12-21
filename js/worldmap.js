@@ -39,9 +39,9 @@
   const project = (map, s) => PROJ[map.proj.type](s.lon, s.lat, map.proj);
 
   const STATUS = {
-    operational: { label:'operational',        fill:'#5bd1a6', stroke:'#5bd1a6', dash:null,  fillOn:true  },
-    building:    { label:'under construction', fill:'#e0b341', stroke:'#e0b341', dash:'3 2', fillOn:true  },
-    announced:   { label:'announced',          fill:'none',    stroke:'#9aa3b2', dash:null,  fillOn:false },
+    operational: { label:'operational',        fill:'#12261F', stroke:'#12261F', dash:null,  fillOn:true  },
+    building:    { label:'under construction', fill:'#B83A06', stroke:'#B83A06', dash:'3 2', fillOn:true  },
+    announced:   { label:'announced',          fill:'none',    stroke:'#12261F', dash:null,  fillOn:false },
   };
 
   function makeTip(box){
@@ -91,7 +91,7 @@
     if(!box || !window.MMURR_SITES_UK) return;
     const S = MMURR_SITES_UK, M = MMURR_MAPS.uk;
     const svg = el('svg', { viewBox:`0 0 ${M.W} ${M.H}`, role:'img', 'aria-label':'Map of Great Britain with curated data-centre sites' }, box);
-    el('path', { d:M.d, fill:'#1c212b', stroke:'#2e3542', 'stroke-width':1 }, svg);
+    el('path', { d:M.d, fill:'#D8E1DA', stroke:'#B3C1B8', 'stroke-width':1 }, svg);
     const tip = makeTip(box), g = el('g', {}, svg);
     let mode = 'all';
     function draw(){
@@ -122,7 +122,7 @@
     const tip = makeTip(box);
 
     // grid-CI choropleth (display only — calculations always use gridFactor)
-    const STOPS = [[0,'#17423a'], [.2,'#3d5a35'], [.45,'#6e5a26'], [.72,'#6e2a1e']];
+    const STOPS = [[0,'#F1E8C6'], [.2,'#E3CB7F'], [.45,'#C99700'], [.72,'#765B00']];
     const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
     function ciColor(v){
       if(v <= STOPS[0][0]) return STOPS[0][1];
@@ -138,7 +138,7 @@
     const land = el('g', {}, svg);
     for(const [id, name, d] of M.countries){
       const ci = G.ci[id];
-      const p = el('path', { d, fill: ci == null ? '#171b23' : ciColor(ci), stroke:'#222732', 'stroke-width':.5 }, land);
+      const p = el('path', { d, fill: ci == null ? '#E4EAE5' : ciColor(ci), stroke:'#F5F7F4', 'stroke-width':.5 }, land);
       p.addEventListener('mousemove', e => tip.show(`<b>${name}</b><br>` + (ci == null
         ? '<span class="dim">no sourced grid figure</span>'
         : `grid ≈ ${ci} kgCO₂e/kWh <span class="dim">(${[840,826,250].includes(id) ? 'SOURCED — matches gridFactor' : 'Ember 2024, VERIFY'})</span>`), e));
@@ -160,18 +160,18 @@
         if(!h){ styleMarker(c, STATUS[s.status], .18); continue; }
         // solid = documented, hollow = inferred — the credibility of the page
         c.setAttribute('opacity', 1); c.setAttribute('r', 5.5);
-        c.setAttribute('fill', h === 'doc' ? '#7db7ff' : 'none');
+        c.setAttribute('fill', h === 'doc' ? '#2F78B0' : 'none');
         c.setAttribute('fill-opacity', h === 'doc' ? .95 : 0);
-        c.setAttribute('stroke', '#7db7ff'); c.setAttribute('stroke-width', 2);
+        c.setAttribute('stroke', '#2F78B0'); c.setAttribute('stroke-width', 2);
         c.removeAttribute('stroke-dasharray');
       }
       const lg = document.getElementById('wmLegend');
       if(lg) lg.innerHTML = model === 'all'
-        ? `<span><i style="background:#5bd1a6"></i>operational</span>
-           <span><i style="background:#e0b341;border-radius:50%"></i>under construction</span>
-           <span><i style="background:none;border:1.5px solid #9aa3b2"></i>announced</span>`
-        : `<span><i style="background:#7db7ff"></i>vendor-documented hosting</span>
-           <span><i style="background:none;border:2px solid #7db7ff"></i>partnership-inferred</span>
+        ? `<span><i style="background:#12261F"></i>operational</span>
+           <span><i style="background:#B83A06;border-radius:50%"></i>under construction</span>
+           <span><i style="background:none;border:1.5px solid #12261F"></i>announced</span>`
+        : `<span><i style="background:#2F78B0"></i>vendor-documented hosting</span>
+           <span><i style="background:none;border:2px solid #2F78B0"></i>partnership-inferred</span>
            <span class="dim">dimmed = no known hosting for this model</span>`;
     }
     const chips = document.getElementById('wmChips');

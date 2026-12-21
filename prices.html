@@ -19,14 +19,15 @@
 <body>
 <div class="wrap">
 
+  <div class="site"><a class="site-mark" href="./">mmurr.ai</a><nav aria-label="Site"><a href="snowflake.html">Snowflake cost</a><a href="prices.html" aria-current="page">Impact calculator</a><a href="local.html">Run it locally</a><a href="costmodel.html">Cost to serve</a><a href="datacentres.html">Data centres</a><a href="handbook.html">Handbook</a><a href="agentic-research/">Agents</a></nav></div>
+
   <header class="top">
     <div>
       <h1>AI Impact Calculator</h1>
-      <p class="sub bright">How the cost and energy of a <em>fixed</em> AI and data stack have changed since 2023,
+      <p class="sub">How the cost and energy of a <em>fixed</em> AI and data stack have changed since 2023,
         while the model behind each licence kept changing underneath you.</p>
-      <p class="sub asof" data-asof></p>
+      <p class="asof" data-asof="prices,models,snow,fx"></p>
     </div>
-    <div><a class="back" href="costmodel.html">Cost-of-Service Model</a> · <a class="back" href="handbook.html">Impact Handbook</a> · <a class="back" href="index.html">← mmurr.ai</a></div>
   </header>
 
   <div id="region-bar"></div>
@@ -73,6 +74,12 @@
 
   <!-- ============ DECISION CHART (licence vs model + footprint) ============ -->
   <h2>Licence vs the model underneath</h2>
+  <div class="firm"><span class="sub">Set both charts for</span>
+    <div class="seg" id="firm" role="group" aria-label="Firm size">
+      <button type="button" data-firm="one" class="on">One licence each</button>
+      <button type="button" data-firm="small">A firm under 300</button>
+      <button type="button" data-firm="large">5,000 people</button>
+    </div></div>
   <div class="panel">
     <details class="logic-disclose">
       <summary>Licence logic</summary>
@@ -109,7 +116,7 @@
       </div>
       <div>
         <label class="f" for="lab-ppd"><span id="lab-ppdLab">Prompts / user / day</span> <output id="lab-ppdOut">20</output></label>
-        <input type="range" id="lab-ppd" min="2" max="120" value="20" style="width:100%;accent-color:var(--warn)">
+        <input type="range" id="lab-ppd" min="2" max="120" value="20" style="width:100%">
       </div>
     </div>
 
@@ -117,9 +124,9 @@
       <span class="sub" style="align-self:center;margin-right:4px">Cost:</span>
       <button class="lab-chip lab-chip-cost" data-t="api" aria-pressed="true"><span class="dot" style="background:var(--hot)"></span>Same workload on raw API (find break-even)</button>
       <span class="sub" style="align-self:center;margin:0 4px 0 10px">Footprint:</span>
-      <button class="lab-chip" data-t="energy" aria-pressed="false"><span class="dot" style="background:var(--accent)"></span>Energy</button>
-      <button class="lab-chip" data-t="co2" aria-pressed="false"><span class="dot" style="background:#b18cff"></span>CO₂e</button>
-      <button class="lab-chip" data-t="water" aria-pressed="false"><span class="dot" style="background:#54c8e8"></span>Water</button>
+      <button class="lab-chip" data-t="energy" aria-pressed="false"><span class="dot" style="background:var(--energy)"></span>Energy</button>
+      <button class="lab-chip" data-t="co2" aria-pressed="false"><span class="dot" style="background:var(--co2)"></span>CO₂e</button>
+      <button class="lab-chip" data-t="water" aria-pressed="false"><span class="dot" style="background:var(--water)"></span>Water</button>
     </div>
 
     <div class="chartbox lab-chartbox">
@@ -140,11 +147,11 @@
       multiples of energy, so those three lines always move together. Only cost moves on its own.</p>
 
     <div class="lab-legend">
-      <span><i style="border-color:var(--warn)"></i>Licence fee (steps if changed)</span>
+      <span><i style="border-color:var(--ink)"></i>Licence fee (steps if changed)</span>
       <span id="lab-lg-api"><i style="border-color:var(--hot)"></i>Same workload, raw API</span>
-      <span id="lab-lg-energy" hidden><i style="border-color:var(--accent);border-top-style:dashed"></i>Energy Wh/user/day</span>
-      <span id="lab-lg-co2" hidden><i style="border-color:#b18cff;border-top-style:dotted"></i>CO₂e g/user/day</span>
-      <span id="lab-lg-water" hidden><i style="border-color:#54c8e8;border-top-style:dashed"></i>Water mL/user/day</span>
+      <span id="lab-lg-energy" hidden><i style="border-color:var(--energy);border-top-style:dashed"></i>Energy Wh/user/day</span>
+      <span id="lab-lg-co2" hidden><i style="border-color:var(--co2);border-top-style:dotted"></i>CO₂e g/user/day</span>
+      <span id="lab-lg-water" hidden><i style="border-color:var(--water);border-top-style:dashed"></i>Water mL/user/day</span>
     </div>
 
     <p class="sub" id="lab-refnote" style="margin:14px 0 0"></p>
@@ -210,6 +217,7 @@
 
 <script src="js/data/api-prices.js"></script>  <!-- weekly-refreshed referenced API prices; optional -->
 <script src="js/data/fx-history.js"></script>  <!-- ECB GBP/USD monthly series (Action-committed); before factors.js -->
+<script src="js/data/snowflake.js"></script>
 <script src="js/factors.js"></script>
 <script src="js/data/hosting.js"></script>     <!-- served-from carbon bases (v2 §4) -->
 <script src="js/region.js"></script>

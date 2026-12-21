@@ -1,84 +1,44 @@
-/* costmodel.css — AI Cost-of-Service Model page. Layered on base.css (theme
-   vars, .panel, .seg, .stat, table.src, .region-*). Only page-specific
-   components live here. Cost-layer palette: PHYSICAL layers are cool (real,
-   firmer ~+-30%), SOFT layers are warm (estimated, +-order-of-magnitude) — the
-   colour split reinforces the narrative. */
-
-.cm-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
-.cm-controls .seg{flex-wrap:wrap}
-.svc-range{width:100%;accent-color:var(--warn)}
-.cm-slider output{font-family:var(--mono);color:var(--ink)}
-.cm-ref{font-size:.76rem;color:var(--faint);margin:6px 0 0;line-height:1.5}
-
-.chartbox{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:relative}
-.chartbox svg{width:100%;height:auto;display:block;overflow:visible}
-.cm-axis{fill:var(--faint);font-size:10px}
-.cm-gridline{stroke:#222732}
-.cm-barlab{fill:var(--muted);font-size:10px}
-.cm-total{fill:var(--ink);font-size:12px;font-weight:600}
+/* costmodel.css — AI Cost-of-Service Model. Page-specific only; css/base.css
+   holds the design system. Physical layers are blue, green, orange and grey;
+   the two estimated layers are ochre and violet. */
+.cm-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 28px;margin:4px 0 16px}
+.cm-ref{font-size:var(--t6);color:var(--faint);margin:6px 0 0;line-height:1.5}
+.cm-axis{fill:var(--muted);font-size:11.5px;font-stretch:88%}
+.cm-gridline{stroke:var(--panel2)}
+.cm-barlab{fill:var(--ink);font-size:11.5px;font-stretch:88%}
+.cm-total{fill:var(--ink);font-size:13px;font-weight:650}
 .cm-priceline{stroke:var(--hot);stroke-width:2.2;stroke-dasharray:5 3}
-.cm-pricelab{fill:var(--hot);font-size:10.5px;font-weight:600}
+.cm-pricelab{fill:var(--hot);font-size:12px;font-weight:650}
 .cm-serie{fill:none;stroke-width:2.2}
 .cm-serie-total{stroke:var(--ink)}
-.cm-serie-phys{stroke:var(--link);stroke-dasharray:6 4}
+.cm-serie-phys{stroke:var(--power);stroke-dasharray:6 4}
 .cm-dot{stroke:var(--panel);stroke-width:1.5}
-
-/* cost-layer fills — cool = physical, warm = soft */
-.cl-silicon{fill:#7db7ff}
-.cl-facility{fill:#5bd1a6}
-.cl-energy{fill:#54c8e8}
-.cl-network{fill:#9aa3b2}
-.cl-training{fill:#e0b341}
-.cl-rnd{fill:#ff6b57}
-
-.cm-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.78rem;color:var(--muted)}
-.cm-legend span{display:inline-flex;align-items:center;gap:6px}
-.cm-legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
-.cm-legend .grp{width:100%;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin-top:4px}
-
-.cm-readout{display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:16px}
+#cmStack rect{stroke:var(--panel);stroke-width:2}
+.cl-silicon{fill:#2F78B0}
+.cl-facility{fill:#1B7F5C}
+.cl-energy{fill:#B83A06}
+.cl-network{fill:#7C9086}
+.cl-training{fill:#C99700}
+.cl-rnd{fill:#7B4E9E}
+.cm-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:var(--t5);color:var(--ink)}
+.cm-legend span{display:inline-flex;align-items:center;gap:7px}
+.cm-legend i{width:11px;height:11px;display:inline-block}
+.cm-legend .grp{width:100%;color:var(--muted);margin-top:4px}
+.cm-readout{display:flex;flex-wrap:wrap;gap:16px 30px;margin-top:18px}
 .cm-readout div{display:flex;flex-direction:column}
-.cm-k{font-size:.72rem;color:var(--faint)}
-.cm-v{font-size:1.2rem;font-family:var(--mono);color:var(--ink)}
-.cm-v.pos{color:var(--accent)}
+.cm-k{font-size:var(--t6);color:var(--muted)}
+.cm-v{font-size:1.3rem;font-weight:600;font-stretch:88%}
+.cm-v.pos{color:var(--water-t)}
 .cm-v.neg{color:var(--hot)}
-.cm-v small{font-size:.6em;color:var(--muted)}
-
-/* per-1M environmental strip */
-.env-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
-.env-strip .cell{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
-.env-strip .k{font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--faint)}
-.env-strip .v{font-family:var(--mono);font-size:1.05rem;color:var(--ink);margin-top:2px}
-
-/* company mode */
-.cm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
-.cm-tiles .stat .big{color:var(--ink)}
-.cm-companies{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
-.cm-companies button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;color:var(--muted);
-  padding:6px 14px;font-size:.85rem;cursor:pointer}
-.cm-companies button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600;border-color:var(--accent)}
-
-.cm-banner{background:rgba(224,179,65,.09);border:1px solid rgba(224,179,65,.35);border-radius:var(--radius);
-  padding:12px 14px;margin-top:12px;font-size:.85rem;color:var(--ink)}
-.cm-banner strong{color:var(--warn)}
-
-.logic-disclose{font-size:.84rem;color:var(--muted)}
-.logic-disclose summary{cursor:pointer;color:var(--link);width:max-content}
-.logic-disclose[open] summary{margin-bottom:8px}
-.eq{font-family:var(--mono);font-size:.82rem;background:var(--panel2);border:1px solid var(--line);border-radius:8px;
-  padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre;color:var(--ink)}
-
-.conf{font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:999px;
-  border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.conf.sourced{color:var(--accent);border-color:var(--accent)}
-.conf.verify{color:var(--warn);border-color:var(--warn)}
-.conf.assumption{color:#b98cff;border-color:#b98cff}
-
-.cm-asof{font-size:.78rem;color:var(--faint);font-family:var(--mono)}
-
-@media(max-width:680px){
-  .cm-readout{gap:14px 18px}
-  .cm-v{font-size:1.05rem}
-}
-
-@media(max-width:680px){ .cm-axis,.cm-barlab{font-size:11px} }
+.cm-v small{font-size:.65em;color:var(--muted)}
+.env-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 10px;margin-top:18px}
+.env-strip .cell{border-left:1px solid var(--line);padding:2px 0 2px 14px}
+.env-strip .k{font-size:var(--t6);color:var(--muted)}
+.env-strip .v{font-size:1.1rem;font-weight:600;font-stretch:88%}
+.cm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 12px;margin-top:20px}
+.cm-companies{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.cm-companies button{background:var(--panel);border:1px solid var(--ink);color:var(--ink);padding:7px 13px;font-size:var(--t5);cursor:pointer}
+.cm-companies button[aria-pressed=true]{background:var(--ink);color:var(--accent-ink);font-weight:600}
+.cm-banner{background:var(--panel);border-left:4px solid var(--ink);padding:12px 16px;margin-top:16px;font-size:var(--t5)}
+.eq{font-family:var(--code);font-size:var(--t6);background:var(--panel);padding:12px 14px;margin:8px 0;overflow-x:auto;white-space:pre}
+.cm-asof{color:var(--muted)}

@@ -1,102 +1,167 @@
-/* Shared base for the tool pages (dashboard, prices, datacentres).
-   Loaded BEFORE each page's own stylesheet. Theme, reset, typography,
-   layout primitives, form inputs, source tables and mobile hardening live
-   here so the tool pages can't drift apart. Page CSS only adds page-specific
-   components (.svc, .track, .heat, …). index.html keeps its own look. */
+/* mmurr.ai — shared design system. Loaded first on every page.
+
+   The idea: a process data sheet. Prompts and money go in; cost, energy, carbon
+   and water come out. So:
+     · Colour is for quantities, not decoration. Energy, CO₂e and water take their
+       hues from BS 1710, the UK pipe-marking standard (electrical = orange,
+       gases = yellow ochre, water = green). Money is ink. Controls are ink too.
+     · Structure is ruled lines, not cards. A thick rule starts a section.
+     · One typeface, Archivo, used across its width axis: wide for titles, normal
+       for reading, condensed with tabular figures for data.
+   Six text sizes only (--t1 … --t6). Text sits at 4.5:1 or better everywhere.
+
+   Chart hues were checked for colour-blind separation on --panel. Ochre is under
+   3:1 there, so anything drawn in it must also carry a label. */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;
+  src:url('../fonts/archivo-latin.woff2') format('woff2')}
+@font-face{font-family:'Audiowide';font-style:normal;font-weight:400;font-display:swap;
+  src:url('../fonts/audiowide-latin.woff2') format('woff2')}
 :root{
-  --bg:#0f1115; --panel:#171a21; --panel2:#1d2129; --line:#2a2f3a;
-  --ink:#e8eaed; --muted:#9aa3b2; --faint:#6b7280;
-  --accent:#5bd1a6; --accent-ink:#0f1115; --warn:#e0b341; --link:#7db7ff; --hot:#ff6b57;
-  --radius:10px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  color-scheme:dark;   /* native form controls (month picker icon, popups, spinners) render dark */
+  --bg:#E4EAE5; --panel:#F5F7F4; --panel2:#D8E1DA; --line:#B3C1B8;
+  --ink:#12261F; --muted:#41564C; --faint:#4F6359;
+  --accent:#12261F; --accent-ink:#F5F7F4; --link:#0B5563; --warn:#765B00; --hot:#A3262A;
+  /* quantities: fills and lines / readable text */
+  --energy:#B83A06; --co2:#C99700; --water:#1B7F5C; --power:#2F78B0; --violet:#7B4E9E;
+  --energy-t:#A8380A; --co2-t:#765B00; --water-t:#14694A;
+  --radius:0;
+  --sans:'Archivo',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:var(--sans);                       /* figures: tabular Archivo, not a code face */
+  --code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t1:clamp(1.85rem,1.3rem + 2.4vw,3rem); --t2:1.3rem; --t3:1.06rem; --t4:1rem; --t5:.88rem; --t6:.79rem;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
-/* The hidden attribute must beat class-level display rules (.more-body{display:flex},
-   .ro-grid{display:grid}) — without this those panels show even when hidden. */
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;font-size:15px}
-a{color:var(--link)}
-.wrap{max-width:980px;margin:0 auto;padding:24px 18px 80px}
-header.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
-h2{font-size:1.05rem;margin:26px 0 8px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);font-weight:600}
-h3{font-size:1rem;margin:0 0 4px}
-.sub{color:var(--muted);font-size:.9rem;margin:2px 0 0}
-.back{font-size:.85rem;color:var(--muted);text-decoration:none}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel2)}
-.seg button{background:transparent;border:0;color:var(--muted);padding:7px 12px;font-size:.85rem;cursor:pointer}
-.seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.badge{font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.badge.metered{color:var(--accent);border-color:var(--accent)}
-.badge.licensed{color:var(--warn);border-color:var(--warn)}
-label.f{display:block;font-size:.8rem;color:var(--muted);margin-bottom:3px}
-input[type=number],input[type=month]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
-  border-radius:7px;padding:8px 10px;font-family:var(--mono);font-size:.92rem}
-input[type=number]:focus,input[type=month]:focus{outline:2px solid var(--accent);outline-offset:0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
-.stat .big{font-size:1.5rem;font-family:var(--mono);letter-spacing:-.02em}
-.stat .lab{font-size:.76rem;color:var(--muted);margin-top:2px}
-table.src{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}
-table.src th,table.src td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-table.src th{color:var(--muted);font-weight:600}
-/* value cells wrap at separators (nowrap crushed the label column mid-word) */
-table.src td.val,table.src td.v{font-family:var(--mono);color:var(--accent)}
-.foot{margin-top:24px;color:var(--faint);font-size:.78rem}
-/* region / currency selector (shared, rendered by js/region.js) */
-.region-bar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-top:12px}
+[hidden]{display:none!important}              /* must beat class-level display rules */
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:var(--t4);
+  font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+a{color:var(--link);text-underline-offset:.16em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font-family:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 80px}
+
+/* --- site header --- */
+.site{display:flex;align-items:center;justify-content:space-between;gap:6px 28px;flex-wrap:wrap;padding:16px 0 14px;border-bottom:1px solid var(--ink)}
+.site-mark{font-family:'Audiowide',var(--sans);font-size:1.35rem;line-height:1;color:var(--ink);text-decoration:none;display:inline-block}
+.site nav{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:var(--t5);font-stretch:92%}
+.site nav a{color:var(--muted);text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
+.site nav a:hover{color:var(--ink);border-color:var(--line)}
+.site nav a[aria-current]{color:var(--ink);font-weight:650;border-color:var(--ink)}
+
+/* --- titles --- */
+header.top{padding:34px 0 0;margin:0}
+h1{font-size:var(--t1);font-weight:680;font-stretch:118%;letter-spacing:-.022em;line-height:1.08;margin:0;max-width:20ch;text-wrap:balance}
+h2{font-size:var(--t2);font-weight:660;font-stretch:112%;letter-spacing:-.01em;line-height:1.25;color:var(--ink);margin:46px 0 0;padding:0 0 8px}
+h3{font-size:var(--t3);font-weight:640;margin:0 0 4px}
+.sub{color:var(--muted);font-size:var(--t5);margin:2px 0 0;max-width:78ch}
+header.top .sub{font-size:var(--t3);margin-top:14px;max-width:62ch}
+.back{color:var(--muted)}
+
+/* title block: what this sheet's numbers were last checked against */
+.asof{display:flex;flex-wrap:wrap;gap:0;margin-top:22px;border:1px solid var(--line);width:fit-content;max-width:100%;
+  font-size:var(--t6);font-stretch:88%;color:var(--muted)}
+.asof:empty{display:none}
+.asof span{padding:6px 12px;border-right:1px solid var(--line);flex:1 0 auto}
+.asof span:last-child{border-right:0}
+.asof b{display:block;color:var(--ink);font-weight:620;font-size:var(--t5)}
+
+/* --- sections --- */
+.panel{border-top:2px solid var(--ink);padding:16px 0 4px;margin-top:0}
+.panel + .panel{margin-top:22px;border-top:1px solid var(--line)}
+header.top + .panel,.region-bar + .panel{margin-top:22px}
+.region-bar + .panel{border-top:0;margin-top:0}
+label .conf{margin:0 6px}
+details.panel{padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}
+summary{cursor:pointer}
+.stat{border-left:1px solid var(--line);padding:2px 0 2px 14px}
+.stat .big{font-size:1.6rem;font-weight:600;font-stretch:86%;letter-spacing:-.01em;line-height:1.15}
+.stat .lab{font-size:var(--t6);color:var(--muted);margin-top:4px;line-height:1.4}
+
+/* --- controls: ink, square, no colour --- */
+.seg{display:inline-flex;border:1px solid var(--ink);background:var(--panel);max-width:100%}
+.seg button{background:transparent;border:0;border-right:1px solid var(--line);color:var(--ink);padding:8px 13px;font-size:var(--t5);font-stretch:92%;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--panel2)}
+.seg button.on,.seg button[aria-pressed=true]{background:var(--ink);color:var(--accent-ink);font-weight:600}
+label.f{display:block;font-size:var(--t5);color:var(--muted);margin-bottom:4px}
+label.f output{color:var(--ink);font-weight:620}
+input[type=number],input[type=month],select{width:100%;background:var(--panel);border:1px solid var(--muted);border-radius:0;color:var(--ink);
+  padding:9px 10px;font-size:16px;min-height:42px}      /* 16px stops iOS zooming on focus */
+input::placeholder{color:var(--faint);opacity:1}
+input[type=range]{width:100%;accent-color:var(--ink);min-height:28px}
+input[type=checkbox]{accent-color:var(--ink);width:18px;height:18px}
+.badge,.pill{font-size:var(--t6);font-stretch:86%;color:var(--muted);white-space:nowrap}
+:is(a,button,input,select,summary):focus-visible{outline:3px solid var(--power);outline-offset:2px}
+
+/* --- confidence marks: how full the square is says how firm the number is --- */
+.conf{display:inline-flex;align-items:center;gap:6px;font-size:var(--t6);font-stretch:88%;color:var(--ink);white-space:nowrap;text-transform:lowercase}
+.conf::before{content:"";width:9px;height:9px;border:1.5px solid var(--ink);flex:none}
+.conf.sourced::before{background:var(--ink)}
+.conf.derived::before{background:linear-gradient(135deg,var(--ink) 50%,transparent 50%)}
+.conf.verify::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+
+/* --- tables --- */
+table.src{width:100%;border-collapse:collapse;font-size:var(--t5);margin-top:8px}
+table.src th,table.src td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+table.src th{color:var(--muted);font-weight:560;border-bottom-color:var(--ink)}
+table.src td:first-child,table.src th:first-child{overflow-wrap:normal;min-width:120px;font-weight:600}
+table.src td.val,table.src td.v{font-stretch:92%;font-weight:560}
+.foot{margin-top:24px;color:var(--faint);font-size:var(--t6);max-width:80ch}
+
+/* --- region / currency (js/region.js) --- */
+.region-bar{border-block:1px solid var(--line);padding:12px 0;margin-top:22px}
 .region-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.region-info strong{display:block;font-size:.95rem}
-.region-info .sub{display:block}
-.region-seg button{min-width:64px}
-.region-seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.region-disclose{margin-top:10px;font-size:.84rem;color:var(--muted)}
-.region-disclose summary{cursor:pointer;color:var(--link);width:max-content}
-.region-ledger{margin:10px 0 0;padding-left:18px}
+.region-info strong{display:block;font-size:var(--t5)}
+.region-info .sub{display:block;margin:0}
+.region-disclose,.logic-disclose{margin-top:10px;font-size:var(--t5);color:var(--muted)}
+.region-disclose summary,.logic-disclose summary{color:var(--link);width:max-content;max-width:100%}
+.logic-disclose[open] summary{margin-bottom:8px}
+.region-ledger{margin:10px 0 0;padding-left:18px;max-width:80ch}
 .region-ledger li{margin:6px 0}
 .region-ledger b{color:var(--ink)}
-/* mobile hardening */
-input[type=number],input[type=month]{font-size:16px} /* ≥16px stops iOS zoom-on-focus */
-table.src td,table.src th{overflow-wrap:anywhere}
-/* labels break at word boundaries only, never mid-word */
-table.src td:first-child,table.src th:first-child{overflow-wrap:normal;min-width:120px}
+
+/* --- charts (js/svgchart.js and the hand-drawn ones) --- */
+.chartbox{margin-top:16px;background:var(--panel);padding:16px;position:relative}
+.chartbox svg{width:100%;height:auto;display:block;overflow:visible}
+.svgc-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--t6);color:var(--ink);margin-bottom:10px}
+.svgc-legend span{display:inline-flex;align-items:center;gap:7px}
+.svgc-legend i,.svgc-tip i{display:inline-block;width:16px;height:3px;background:var(--c);flex:none}
+.svgc-legend i.dash{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px)}
+.svgc-legend i.area{height:11px;width:11px}
+.svgc-legend i.dot{height:9px;width:9px;transform:rotate(45deg)}
+.svgc-plot{position:relative}
+.svgc-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.svgc-plot text{font-family:var(--sans);font-size:11.5px;font-stretch:88%;fill:var(--muted)}
+.svgc-plot text.svgc-ytitle{fill:var(--ink)}
+.svgc-plot text.svgc-val{fill:var(--ink)}
+.svgc-grid{stroke:var(--panel2);stroke-width:1}
+.svgc-guide{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
+.svgc-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--accent-ink);
+  padding:8px 11px;font-size:var(--t6);line-height:1.5;white-space:nowrap;z-index:3;transform:translate(-50%,-100%)}
+.svgc-tip .r{display:flex;justify-content:space-between;gap:16px}
+.svgc-tip .r span{display:inline-flex;align-items:center;gap:7px}
+.svgc-tip b{font-weight:620}
+.svgc-tip .dim{color:#B3C1B8}
+.svgc-tip i{outline:1px solid rgba(245,247,244,.55)}
+.svgc-table{margin-top:10px;font-size:var(--t5);color:var(--muted)}
+.svgc-table summary{color:var(--link);width:max-content}
+.svgc-table .tw{overflow-x:auto}
+
 canvas,table,img{max-width:100%}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:680px){
-  .seg button{min-height:42px}
-  /* Source tables: one stacked block per row. Squeezed columns broke words into
-     single letters and made the calculator's table 16,000px tall. */
-  table.src:not(.svgc-table *){font-size:.84rem}
+  .wrap{padding:0 16px 60px}
+  .site nav{gap:0 15px}
+  .site nav a{padding:8px 0}
+  header.top{padding-top:24px}
+  .asof{width:100%}
+  .seg button{min-height:42px;padding:8px 11px}
+  .chartbox{padding:12px 10px;margin-inline:-6px}
+  /* Source tables: one stacked block per row (squeezed columns broke words into
+     single letters and made the calculator's table 16,000px tall). */
   table.src:not(.svgc-table *),table.src:not(.svgc-table *) tbody{display:block}
   table.src:not(.svgc-table *) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   table.src:not(.svgc-table *) tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
   table.src:not(.svgc-table *) td{display:block;padding:0;border:0;margin-top:5px;overflow-wrap:break-word}
-  table.src:not(.svgc-table *) td:first-child{margin-top:0;font-weight:600;color:var(--ink)}
-  table.src td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-family:var(--sans)}
+  table.src:not(.svgc-table *) td:first-child{margin-top:0}
+  table.src td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}
 }
-.asof{font-size:.76rem;color:var(--faint);margin-top:4px}
-/* SVG charts (js/svgchart.js) — shared by the calculator and data-centres pages */
-.svgc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.76rem;color:var(--muted);margin-bottom:8px}
-.svgc-legend span{display:inline-flex;align-items:center;gap:6px}
-.svgc-legend i,.svgc-tip i{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--c)}
-.svgc-legend i.dash{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px)}
-.svgc-legend i.area{height:10px;width:10px;border-radius:2px}
-.svgc-legend i.dot{height:9px;width:9px;border-radius:2px;transform:rotate(45deg)}
-.svgc-plot{position:relative}
-.svgc-plot svg{display:block;width:100%;height:auto;overflow:visible}
-.svgc-plot text{font-family:var(--sans);font-size:10.5px;fill:var(--faint)}
-.svgc-plot text.svgc-ytitle{fill:var(--muted);font-size:11px}
-.svgc-plot text.svgc-val{fill:var(--muted);font-family:var(--mono);font-size:10.5px}
-.svgc-grid{stroke:var(--line);stroke-width:1}
-.svgc-guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
-.svgc-tip{position:absolute;pointer-events:none;background:#0f1218;border:1px solid var(--line);border-radius:7px;
-  padding:7px 9px;font-size:.76rem;line-height:1.5;color:var(--ink);white-space:nowrap;z-index:3;transform:translate(-50%,-100%)}
-.svgc-tip .r{display:flex;justify-content:space-between;gap:16px}
-.svgc-tip .r span{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
-.svgc-tip b{font-family:var(--mono);font-weight:500}
-.svgc-tip .dim{color:var(--faint)}
-.svgc-table{margin-top:10px;font-size:.8rem;color:var(--muted)}
-.svgc-table summary{cursor:pointer;color:var(--link);width:max-content}
-.svgc-table .tw{overflow-x:auto}

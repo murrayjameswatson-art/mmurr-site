@@ -140,7 +140,21 @@
   function drawLadder(row){
     const svg=$('lm-ladder'); svg.innerHTML='';
     const floor = tierFor(row), floorIdx = TIERS.findIndex(t=>t.k===floor);
+    const box=svg.parentNode, bw=box.clientWidth-2*parseFloat(getComputedStyle(box).paddingLeft);
+    if(bw>0 && bw<560){                       // phones: one row per tier, at real size
+      const W=Math.round(bw), rh=34, step=40;
+      svg.setAttribute('viewBox',`0 0 ${W} ${TIERS.length*step}`);
+      TIERS.forEach((t,i)=>{ const y=i*step;
+        svg.appendChild(el('rect',{x:1,y:y+1,width:W-2,height:rh,rx:8,class:'lm-tier '+(i>=floorIdx?'lm-on':'lm-off')}));
+        svg.appendChild(txt('lm-tier-k',14,y+23,'start',t.k));
+        svg.appendChild(txt('lm-tier-hw',36,y+22,'start',t.hw));
+        if(i===floorIdx) svg.appendChild(txt('lm-floor-lab',W-12,y+22,'end','Minimum'));
+      });
+      $('lm-tier-desc').textContent = `Tier ${floor} is the minimum for ${row.model}. ${TIERS[floorIdx].desc} Tiers shown in grey above it do not have enough graphics memory (VRAM) to load the model at all, even at reduced (Q4) precision.`;
+      return;
+    }
     const W=760,H=92,PAD=6,gap=8,n=TIERS.length;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const cw=(W-PAD*2-gap*(n-1))/n;
     TIERS.forEach((t,i)=>{
       const x=PAD+i*(cw+gap), capable=i>=floorIdx;
@@ -206,6 +220,8 @@
     document.querySelectorAll('.lm-asof').forEach(n=> n.textContent = DATA.asOf);
     if(window.MMURR_REGION) MMURR_REGION.onChange(()=>renderCost(rowFor(provider)));
     render();
+    let lastW=0; const box=$('lm-ladder').parentNode;      // redraw when a phone is rotated
+    if(window.ResizeObserver) new ResizeObserver(()=>{ if(box.clientWidth!==lastW){ lastW=box.clientWidth; drawLadder(rowFor(provider)); } }).observe(box);
   }
   document.addEventListener('DOMContentLoaded', init);
 

@@ -21,7 +21,7 @@
   const metrName = n => full(n).replace(/^GPT-4o$/, 'GPT-4o');
   const metr = new Map(E.metr.rows.map(r => [r[0], r]));
   const models = E.models.map(([name, lab, date, pin, pout, conf, note]) => ({
-    name, lab, date, t:T(date), pin, pout, conf, note, usd:(pin+pout)/2*TPP/1e6, off:E.off[name] ? T(E.off[name]) : Infinity,
+    name, lab, date, t:T(date), pin, pout, conf, note, usd:pin == null ? null : (pin+pout)/2*TPP/1e6, off:E.off[name] ? T(E.off[name]) : Infinity,
     eci:score.has(name) ? score.get(name)[2] : null, lo:score.has(name) ? score.get(name)[3] : null, hi:score.has(name) ? score.get(name)[4] : null,
     metr:metr.get(metrName(name)) || null }));
   const known = new Set(models.map(m => m.name));
@@ -29,9 +29,9 @@
   const all = models.filter(m => m.eci != null).concat(I.rows.filter(r => !known.has(r[0])).map(r => ({ name:r[0], lab:guess(r[0]), date:r[1], t:T(r[1]), eci:r[2], lo:r[3], hi:r[4], extra:true })))
     .filter(m => m.t >= START && m.t <= NOW).sort((a,b) => a.t - b.t);
   const best = []; let top = -1; for(const m of all) if(m.eci > top){ top = m.eci; best.push(m); }
-  const bestTracked = t => models.filter(m => m.eci != null && m.t <= t && m.off > t).sort((a,b) => b.eci - a.eci)[0];
+  const bestTracked = t => models.filter(m => m.usd != null && m.eci != null && m.t <= t && m.off > t).sort((a,b) => b.eci - a.eci)[0];
   const metrAt = t => E.metr.rows.filter(r => T(r[2]) <= t).sort((a,b) => b[3] - a[3])[0];
-  const cheapest = (level, t) => models.filter(m => m.eci != null && m.eci >= level && m.t <= t && m.off > t).sort((a,b) => a.usd - b.usd)[0];
+  const cheapest = (level, t) => models.filter(m => m.usd != null && m.eci != null && m.eci >= level && m.t <= t && m.off > t).sort((a,b) => a.usd - b.usd)[0];
 
   // --- formats ----------------------------------------------------------------
   let R, fx;
@@ -110,7 +110,7 @@
     for(const b of [...keep].reverse()) lab(f.x(b.t), f.y(b.eci), short(b.name));
     hover(f, pts);
     $('say-eci').innerHTML = (() => { const g = best[0], n = [...best].reverse().find(b => b.t <= at); if(!n || n === g) return `GPT-4 is the best model on this date. Move the date forward to see what overtakes it.`;
-      return `By ${month(at)} the best score belongs to <b>${esc(full(n.name))}</b> at ${n.eci.toFixed(0)}, up from GPT-4's ${g.eci.toFixed(0)}. The lead has changed hands or been extended ${best.filter(b => b.t <= at).length - 1} times.`; })();
+      return `By ${month(at)} the best score belongs to <b>${esc(full(n.name))}</b> at ${n.eci.toFixed(0)}, up from GPT-4's ${g.eci.toFixed(0)}.${n.usd == null && !n.extra ? ' It is not on general sale.' : ''} The lead has changed hands or been extended ${best.filter(b => b.t <= at).length - 1} times.`; })();
   }
   const REF = [[1,'1 min'],[15,'15 min'],[60,'1 hour'],[480,'1 day'],[2400,'1 week'],[10080,'1 month']];
   function drawMetr(){
@@ -186,7 +186,7 @@
     const rows = models.filter(m => labF === 'All' || m.lab === labF).sort((a,b) => b.t - a.t || (b.usd - a.usd)), n = open ? rows.length : 12;
     $('log').innerHTML = rows.slice(0, n).map(m => `<tr><td>${esc(full(m.name))}${m.note || offNote(m) ? `<small>${esc([m.note, offNote(m)].filter(Boolean).join('. '))}</small>` : ''}</td><td data-l="Released">${day(m.t)}</td>
       <td data-l="Index">${m.eci == null ? 'not scored yet' : m.eci.toFixed(0)}</td><td data-l="Task length">${m.metr ? dur(m.metr[3]) : 'not tested'}</td>
-      <td data-l="Prompt">${money(m.usd)}</td><td data-l="$ per 1M">${m.pin} / ${m.pout}${m.conf === 'v' ? '<span class="conf verify" title="From the public record, not re-checked">verify</span>' : ''}</td></tr>`).join('');
+      <td data-l="Prompt">${m.usd == null ? 'not on sale' : money(m.usd)}</td><td data-l="$ per 1M">${m.usd == null ? 'none' : m.pin + ' / ' + m.pout}${m.conf === 'v' ? '<span class="conf verify" title="From the public record, not re-checked">verify</span>' : ''}</td></tr>`).join('');
     const b = $('log-more'); b.hidden = rows.length <= 12; b.textContent = open ? 'Show the latest 12' : `Show all ${rows.length}`;
   }
 

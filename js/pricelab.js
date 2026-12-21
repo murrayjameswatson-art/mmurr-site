@@ -72,7 +72,16 @@
   const addDays = (t,d) => t + d*864e5;
   const T0 = D('2024-01'), T1 = D(MMURR_DATA.models.chartEnd);   // current month; matched to the Blended Usage chart
   const NS = 'http://www.w3.org/2000/svg';
-  const W=760, H=320, PL=52, PR=46, PT=22, PB=34;
+  // Drawn at real width on phones (so text keeps its size), capped at 760.
+  let W=760, H=320, PL=52, PR=46;
+  const PT=22, PB=34;
+  function fit(){
+    const w = svg.parentNode.clientWidth - 2*parseFloat(getComputedStyle(svg.parentNode).paddingLeft);
+    W = w>0 ? Math.min(760, Math.round(w)) : 760;
+    const small = W<560;
+    H = small ? 280 : 320; PL = small ? 40 : 52; PR = small ? 10 : 46;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  }
   const el = (n,a) => { const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); return e; };
   const txt = (cls,x,y,anchor,s) => { const e=el('text',{class:cls,x,y}); if(anchor) e.setAttribute('text-anchor',anchor); e.textContent=s; return e; };
   // latest lineage step at time t, shifted by this licence type's release lag
@@ -163,6 +172,7 @@
 
   // --- draw ----------------------------------------------------------------
   function draw(){
+    fit();
     const R = MMURR_REGION.data();
     const t = LT[type];
     const am = M.axis[mainModel];
@@ -178,7 +188,9 @@
     // correlations for months when the licence didn't exist.
     const t0 = isSub() ? Math.max(T0, D(feeSeries(t)[0][0])) : T0;
     const x = tt => PL + (tt-t0)/(T1-t0)*(W-PL-PR);
-    const PTS = (()=>{ const a=[]; for(let tt=t0;tt<=T1;tt=addDays(tt,30)) a.push(tt); return a; })();
+    const PTS = (()=>{ const a=[]; for(let tt=t0;tt<=T1;tt=addDays(tt,30)) a.push(tt);
+      if(a[a.length-1]<T1) a.push(T1);      // always include the current month: the readouts use the last point
+      return a; })();
 
     const price = licencePrice();          // at T1, for the readouts
     const lic = licences * price;
@@ -209,8 +221,8 @@
     // x ticks: years for long spans, quarters when the domain is short
     const spanMonths = (T1-t0)/2592e6;
     if(spanMonths >= 20){
-      for(const yr of ['2024','2025','2026']){ const tt=D(yr+'-01');
-        if(tt>=t0 && tt<=T1) svg.appendChild(txt('lab-axis',x(tt),H-PB+16,'middle',yr)); }
+      for(let yr=new Date(t0).getFullYear(); yr<=new Date(T1).getFullYear(); yr++){ const tt=D(yr+'-01');
+        if(tt>=t0 && tt<=T1) svg.appendChild(txt('lab-axis',x(tt),H-PB+16,'middle',String(yr))); }
     } else {
       const d=new Date(t0);
       while(d.getTime()<=T1){
@@ -296,7 +308,7 @@
       if(licHere==null) return;            // before the subscription launched
       const xx=x(tt), yy=yC(licHere), g=el('g',{}); g.style.cursor='pointer';
       g.appendChild(el('circle',{class:'lab-mk',cx:xx,cy:yy,r:5}));
-      const half = (m[1].length*5.8 + 10)/2;
+      const half = (m[1].length*(W<560?6.4:5.8) + 10)/2;
       const lx = Math.min(W-PR-half, Math.max(PL+half, xx));   // keep labels inside the plot
       const row = rowEdge.findIndex(edge => lx - half > edge);
       if(row >= 0){
@@ -421,7 +433,7 @@
   }
   svg.addEventListener('mousemove', e=>onHover(e.clientX));
   svg.addEventListener('mouseleave', ()=>{ if(ctx) ctx.cursor.setAttribute('opacity',0);
-    hoverEl.textContent='Hover the chart to read the values at any month.'; });
+    hoverEl.textContent='Hover over or tap the chart to read the values at any month.'; });
 
   // --- bindings ------------------------------------------------------------
   const onNum = (id, set) => document.getElementById(id).addEventListener('input', e=>{ set(parseFloat(e.target.value)||0); draw(); });
@@ -453,6 +465,11 @@
 
   // expose state for later-phase overlays
   window.__lab = { get:()=>({type,licences,override,mainModel,promptsDay:promptsDay()}), footprint, draw };
+
+  let lastW = 0;
+  if(window.ResizeObserver) new ResizeObserver(() => {
+    const w = svg.parentNode.clientWidth; if(w!==lastW){ lastW=w; draw(); }
+  }).observe(svg.parentNode);
 
   buildTypeSelect(); buildModelSelect(); syncSlider(); draw();
 

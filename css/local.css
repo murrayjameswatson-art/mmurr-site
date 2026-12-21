@@ -22,5 +22,5 @@
 @media(max-width:680px){ .lm-check{grid-template-columns:1fr} }
 
 @media(max-width:680px){
-  .lm-tier-hw{font-size:8px}
+  .lm-tier-hw,.lm-floor-lab{font-size:12px}
 }

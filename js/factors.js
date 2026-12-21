@@ -356,6 +356,15 @@ window.MMURR_DATA = {
         steps:[['2026-07','Fable 5',30,0.6,[10,50]],['2026-09','Fable 5.1',30,0.6,[10,50]],['2026-11','Fable 5.2',24,0.6,[8,40]]]},
     },
 
+    // Price changes a vendor has ALREADY announced, by the date they take effect.
+    // Each becomes an ordinary dated step on that day and is ignored before it, so
+    // the site neither shows a price early nor waits for a manual edit.
+    // key = models.axis lineage; [YYYY-MM-DD, label, blendedUSD/1M, Wh, io]
+    scheduled: {
+      // ai.google.dev/gemini-api/docs/pricing: "$1.50 / $7.50 starting January 1, 2027"
+      'gm:flash': [['2027-01-01','3.8 Flash (standard price)',4.5,0.24,[1.50,7.50]]],
+    },
+
     // Power Automate -> Copilot Credits transition (used in Phase 6). (§7.7)
     credits: { dualMode:['2025-11','2026-11'], unitUsd:0.01 },
   },
@@ -397,6 +406,24 @@ window.MMURR_DATA = {
   },
 };
 
+// --- Announced price changes (models.scheduled) -------------------------------
+// Runs BEFORE the feed below. Returns the effective date of the latest change
+// applied per lineage, so the feed can tell a stale price from a new one.
+window.applyScheduled = function(models, today){
+  const applied = {};
+  for(const [k, list] of Object.entries(models.scheduled || {})){
+    const ax = models.axis[k]; if(!ax) continue;
+    for(const [date, label, blend, wh, io] of list){
+      if(date > today) continue;
+      ax.steps.push([date.slice(0,7), label, blend, wh, io]);
+      ax.io[0] = io[0]; ax.io[1] = io[1];
+      applied[k] = date;
+    }
+  }
+  return applied;
+};
+const MMURR_APPLIED = applyScheduled(MMURR_DATA.models, new Date().toISOString().slice(0,10));
+
 // --- Referenced current API prices (js/data/api-prices.js, optional) --------
 // The lineage steps in models.axis are hand-set, dated HISTORY. The weekly feed
 // only checks the latest price. If it matches the last step, nothing changes. If
@@ -412,6 +439,9 @@ window.MMURR_DATA = {
     const ax = MMURR_DATA.models.axis[k]; if(!ax) continue;
     const last = ax.steps[ax.steps.length-1], io = last[4];
     if(io && io[0] === p.in && io[1] === p.out) continue;        // feed agrees with history
+    // The registry can lag an announced change: a price first seen before that
+    // change took effect is the old one, so it must not overwrite the new step.
+    if(MMURR_APPLIED[k] && (p.since || ref.fetched) < MMURR_APPLIED[k]) continue;
     const seen = p.since || ref.fetched, month = (seen || '').slice(0,7);
     const blend = +((p.in + p.out)/2).toFixed(2);                 // 50/50 blend (mix applied at read time)
     if(!month || month <= last[0]){ last[2] = blend; last[4] = [p.in, p.out]; }
@@ -472,6 +502,12 @@ if(['localhost','127.0.0.1',''].includes(location.hostname)){
   console.assert(seatDiscount(50000) === 0.30, 'discount floors at max');
   console.assert(Math.abs(effectiveSeat('UK',5000,0) - 19.76) < 1e-9, 'UK 5k seat ≈ £19.76');
   console.assert(effectiveSeat('UK',5000,15.5) === 15.5, 'manual override wins');
+  { // announced changes stay off until their date, then apply once
+    const mk = () => ({ axis:{ x:{ io:[1,1,'m'], steps:[['2026-01','m',1,0,[1,1]]] } }, scheduled:{ x:[['2027-01-01','n',2,0,[2,2]]] } });
+    const a = mk(), b = mk();
+    console.assert(!applyScheduled(a,'2026-12-31').x && a.axis.x.steps.length === 1, 'scheduled price not shown early');
+    console.assert(applyScheduled(b,'2027-01-01').x && b.axis.x.steps.length === 2 && b.axis.x.io[0] === 2, 'scheduled price applies on its date');
+  }
   // licence→model compatibility map must reference real lineages
   for(const [k,t] of Object.entries(MMURR_DATA.licenceTypes)){
     console.assert(MMURR_DATA.models.axis[t.lineage], `licence ${k}: lineage exists in axis`);

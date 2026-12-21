@@ -80,3 +80,5 @@
   .cm-readout{gap:14px 18px}
   .cm-v{font-size:1.05rem}
 }
+
+@media(max-width:680px){ .cm-axis,.cm-barlab{font-size:11px} }

@@ -142,3 +142,5 @@
   input[type=checkbox]{width:20px;height:20px}
   select{min-height:40px}
 }
+
+@media(max-width:680px){ .lab-chartbox{padding:10px 8px} .lab-axis,.lab-mklab,.lab-zonelab,.lab-belab{font-size:11px} .host-row>div,.host-row select{width:100%;min-width:0} }

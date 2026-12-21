@@ -37,6 +37,9 @@
   const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
   const txt=(cls,x,y,anchor,s)=>{const e=el('text',{class:cls,x,y});if(anchor)e.setAttribute('text-anchor',anchor);e.textContent=s;return e;};
   const $=id=>document.getElementById(id);
+  // Real drawing width on phones (so text keeps its size), capped at 760.
+  const fitW=(svg,H)=>{ const b=svg.parentNode, w=b.clientWidth-2*parseFloat(getComputedStyle(b).paddingLeft);
+    const W=w>0?Math.min(760,Math.round(w)):760; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); return W; };
   const mix=()=>window.MMURR_MIX?MMURR_MIX.get():0.5;
 
   const usd=v=> v>=100 ? '$'+v.toLocaleString(undefined,{maximumFractionDigits:0})
@@ -104,8 +107,8 @@
   // --- draw: cost-to-serve stacked bar --------------------------------------
   function drawStack(r, price){
     const svg=$('cmStack'); svg.innerHTML='';
-    const W=760,H=150,PL=44,PR=18,barY=40,barH=40,axisY=barY+barH+22;
-    const maxX=Math.max(r.total, price||0)*1.14 || 1;
+    const H=150,W=fitW(svg,H),small=W<560,PL=small?12:44,PR=small?12:18,barY=40,barH=40,axisY=barY+barH+22;
+    const maxX=Math.max(r.total*(small?1.42:1.14), (price||0)*1.14) || 1;
     const x=v=>PL+v/maxX*(W-PL-PR);
     // axis ticks + gridlines
     for(let i=0;i<=4;i++){ const v=maxX*i/4, xx=x(v);
@@ -130,14 +133,14 @@
       const a=Math.min(xx,x(r.total)), b=Math.max(xx,x(r.total)), my=barY+barH+8;
       if(b-a>3){ svg.appendChild(el('line',{class:'cm-gridline',x1:a,x2:b,y1:my,y2:my}));
         const pos=price>=r.total;
-        svg.appendChild(txt('cm-barlab',(a+b)/2,my+12,'middle',(pos?'margin ':'loss ')+usd(Math.abs(price-r.total)))); }
+        svg.appendChild(txt('cm-barlab',(a+b)/2,axisY+17,'middle',(pos?'margin ':'loss ')+usd(Math.abs(price-r.total)))); }
     }
   }
 
   // --- draw: cost over time (2023-26) ---------------------------------------
   function drawTrend(){
     const svg=$('cmTrend'); svg.innerHTML='';
-    const W=760,H=240,PL=48,PR=18,PT=18,PB=34;
+    const H=240,W=fitW(svg,H),PL=W<560?36:48,PR=18,PT=18,PB=34;
     const years=[2023,2024,2025,2026];
     const rows=years.map(y=>{ const p=C.params(y,arch,{rnd}); return C.unit(p); });
     const maxY=Math.max(...rows.map(r=>r.total))*1.12 || 1;
@@ -152,7 +155,7 @@
     rows.forEach((r,i)=>{
       svg.appendChild(el('circle',{class:'cm-dot',cx:x(i),cy:y(r.total),r:3.5,fill:'#e8eaed'}));
       svg.appendChild(el('circle',{class:'cm-dot',cx:x(i),cy:y(r.physical),r:3,fill:'#7db7ff'}));
-      svg.appendChild(txt('cm-barlab',x(i),y(r.total)-9,'middle',usd(r.total)));
+      svg.appendChild(txt('cm-barlab',x(i)+(i||W>=560?0:6),y(r.total)-9,i||W>=560?'middle':'start',usd(r.total)));
     });
   }
 
@@ -286,6 +289,8 @@
       b.setAttribute('aria-pressed','true'); company=b.dataset.c; drawCompany(); });
     if(window.MMURR_MIX) MMURR_MIX.onChange(draw);   // mix slider re-blends the overlaid API price
     draw(); drawCompany();
+    let lastW=0; const box=$('cmStack').parentNode;
+    if(window.ResizeObserver) new ResizeObserver(()=>{ if(box.clientWidth!==lastW){ lastW=box.clientWidth; draw(); } }).observe(box);
   }
   document.addEventListener('DOMContentLoaded', init);
 })();

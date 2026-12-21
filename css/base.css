@@ -66,7 +66,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:680px){
   .seg button{min-height:42px}
-  table.src{font-size:.78rem}
+  /* Source tables: one stacked block per row. Squeezed columns broke words into
+     single letters and made the calculator's table 16,000px tall. */
+  table.src:not(.svgc-table *){font-size:.84rem}
+  table.src:not(.svgc-table *),table.src:not(.svgc-table *) tbody{display:block}
+  table.src:not(.svgc-table *) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.src:not(.svgc-table *) tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  table.src:not(.svgc-table *) td{display:block;padding:0;border:0;margin-top:5px;overflow-wrap:break-word}
+  table.src:not(.svgc-table *) td:first-child{margin-top:0;font-weight:600;color:var(--ink)}
+  table.src td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-family:var(--sans)}
 }
 .asof{font-size:.76rem;color:var(--faint);margin-top:4px}
 /* SVG charts (js/svgchart.js) — shared by the calculator and data-centres pages */

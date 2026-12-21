@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Evolution — mmurr.ai</title>
+<meta name="description" content="How far AI models have come since March 2023: what they can do, how long a job they can finish, what they cost and what they use. Move the date and watch it change.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mmurr.ai">
+<meta property="og:title" content="Model Evolution">
+<meta property="og:description" content="How far AI models have come since March 2023: what they can do, how long a job they can finish, what they cost and what they use.">
+<meta property="og:url" content="https://mmurr.ai/evolution.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/evolution.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><a class="site-mark" href="./">mmurr.ai</a><nav aria-label="Site"><a href="evolution.html" aria-current="page">Model evolution</a><a href="snowflake.html">Snowflake cost</a><a href="prices.html">Impact calculator</a><a href="local.html">Run it locally</a><a href="costmodel.html">Cost to serve</a><a href="datacentres.html">Data centres</a><a href="handbook.html">Handbook</a><a href="agentic-research/">Agents</a></nav></div>
+  <header class="top">
+    <h1>How far have the models come?</h1>
+    <p class="sub">What the best AI could do, what it cost and what it used, on any date since GPT-4 arrived in March 2023.</p>
+    <p class="asof" data-asof="evo,eci,metr"></p>
+  </header>
+
+  <section class="tm" aria-label="Pick a date">
+    <div class="tm-head">
+      <output class="tm-date" id="tm-date" for="tm"></output>
+      <div class="seg" id="tm-jump" role="group" aria-label="Jump to a date"></div>
+    </div>
+    <input type="range" id="tm" min="0" step="1" aria-label="Date">
+    <div class="tm-ends" aria-hidden="true"><span>March 2023</span><span>today</span></div>
+    <dl class="tm-out" id="tm-out"></dl>
+  </section>
+  <div id="region-bar"></div>
+
+  <h2>What they can do</h2>
+  <div class="panel">
+    <p class="sub">Each mark is a model, placed by release date and by its score on the Epoch Capabilities Index, which combines dozens
+      of tests into one number. GPT-5 is fixed at 150. The black line is the best score so far.</p>
+    <div class="ev-key" id="ev-key"></div>
+    <div class="chartbox ev" id="c-eci"></div>
+    <p class="ev-say" id="say-eci"></p>
+  </div>
+
+  <h2>How long a job they can finish</h2>
+  <div class="panel">
+    <p class="sub">METR gives AI agents technical tasks, mostly software, and records how long each takes a skilled person. The mark is
+      the length of task the model finishes half the time. Each step up the scale multiplies the time.</p>
+    <div class="chartbox ev" id="c-metr"></div>
+    <p class="ev-say"><b>Half the time is not reliable.</b> A model marked at 40 hours fails half of its 40-hour tasks, and these are
+      test tasks, not your work. The thin lines show the 95% range, and for the newest models it is enormous: GPT-6 Astra's runs
+      from 13 hours to over 2,600. The trend is firmer than any one point: METR puts the doubling
+      time at about 3.6 months, with a range of 2.1 to 4.9.</p>
+  </div>
+
+  <h2>What the same ability costs</h2>
+  <div class="panel">
+    <p class="sub">The cheapest model on sale from the list below, on each date, that scored at least as well as the one named. Price is for
+      one standard prompt of 1,500 tokens, half in and half out, at the launch list price.</p>
+    <div class="chartbox ev" id="c-cost"></div>
+    <p class="ev-say" id="say-cost"></p>
+  </div>
+
+  <h2>What they use</h2>
+  <div class="panel">
+    <p class="sub">Electricity for one request, from the few organisations that have published a figure. They measured different things in
+      different ways, so these are separate reports, not a trend.</p>
+    <div class="chartbox ev" id="c-energy"></div>
+    <p class="ev-say"><b>The typical request got lighter. The average one didn't.</b> In July 2026 OpenAI's typical ChatGPT or Codex
+      request used 0.33 Wh, about a tenth of the 2023 estimate. Its average was 2.9 Wh, because a small share of long coding and agent
+      jobs use so much. As models take on longer work, the length of the job matters more than the efficiency of the model.
+      OpenAI also says its average fell 27% between March and July 2026. None of these figures include training.</p>
+  </div>
+
+  <h2>Every model on this page</h2>
+  <div class="panel">
+    <div class="ev-filter">
+      <div class="seg" id="log-lab" role="group" aria-label="Filter by company"></div>
+    </div>
+    <div class="tw"><table class="src ev-log"><thead><tr><th>Model</th><th>Released</th><th>Index</th><th>Task length</th><th>One prompt</th><th>$ in / out per 1M</th></tr></thead><tbody id="log"></tbody></table></div>
+    <button type="button" class="btn" id="log-more" hidden></button>
+    <p class="foot">A half-filled square marks a launch price taken from the public record for a retired model and not re-checked against a
+      live page. The rest agree with a current price list. Prices are launch prices: some were introductory or changed later.</p>
+  </div>
+
+  <h2>Sources</h2>
+  <div class="panel">
+    <table class="src"><thead><tr><th>Item</th><th>What it is</th><th>How firm</th><th>Source</th></tr></thead><tbody>
+      <tr><td>Capability</td><td>One score per model from many public benchmarks. Refreshed here every morning. Scores for old models shift slightly as new results arrive.</td><td><span class="conf sourced">SOURCED</span></td><td><a href="https://epoch.ai/eci" target="_blank" rel="noopener">Epoch AI, Epoch Capabilities Index</a>, CC BY 4.0</td></tr>
+      <tr><td>Task length</td><td>50% time horizon on METR's pooled TH1.1 and TH2 tasks, 15 models. METR calls many of its longer human-time estimates "quite speculative".</td><td><span class="conf sourced">SOURCED</span></td><td><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">METR, 20 November 2026</a></td></tr>
+      <tr><td>Prices</td><td>Launch list prices in US dollars, converted at today's rate so that only the price moves, not the exchange rate.</td><td><span class="conf sourced">SOURCED</span></td><td><a href="https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json" target="_blank" rel="noopener">LiteLLM registry</a> and <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic pricing</a>. Retirement dates: <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">OpenAI</a>, <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">Anthropic</a>, <a href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener">Google</a></td></tr>
+      <tr><td>Energy</td><td>One text request. Only OpenAI's and Google's figures are measured in production; the rest are estimates or, for OpenAI in 2025, a claim with no method.</td><td><span class="conf verify">VERIFY</span></td><td id="src-energy"></td></tr>
+    </tbody></table>
+  </div>
+</div>
+<script src="js/data/api-prices.js"></script>
+<script src="js/data/fx-history.js"></script>
+<script src="js/data/snowflake.js"></script>
+<script src="js/data/eci.js"></script>
+<script src="js/data/evolution.js"></script>
+<script src="js/factors.js"></script>
+<script src="js/region.js"></script>
+<script src="js/evolution.js"></script>
+</body>
+</html>

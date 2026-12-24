@@ -5,7 +5,7 @@
    dated at "since" (the first refresh that saw it). Absent file / absent key →
    factors.js anchors are used unchanged. */
 window.MMURR_API_PRICES = {
-  "fetched": "2026-12-23",
+  "fetched": "2026-12-24",
   "source": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
   "models": {
     "oa:auto": {
@@ -82,9 +82,9 @@ window.MMURR_API_PRICES = {
       "n": 25
     },
     "DeepSeek": {
-      "in": 1.705,
+      "in": 1.645,
       "out": 3.48,
-      "n": 22
+      "n": 24
     },
     "Alibaba": {
       "in": 0.6,
@@ -94,7 +94,7 @@ window.MMURR_API_PRICES = {
     "Zhipu / Z.ai": {
       "in": 1.4,
       "out": 4.4,
-      "n": 12
+      "n": 13
     },
     "Meta": {
       "in": 0.302,

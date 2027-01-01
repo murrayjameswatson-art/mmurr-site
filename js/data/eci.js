@@ -3,7 +3,7 @@
    One score per model from many benchmarks. GPT-5 = 150, Claude 3.5 Sonnet = 130.
    [model, release date, score, interval low, interval high] */
 window.MMURR_ECI = {
-  fetched: "2026-12-31",
+  fetched: "2027-01-01",
   rows: [
     ["GPT-4 (Mar 2023)","2023-03-14",122.63,118.86,125.99],
     ["PaLM 2-L","2023-05-17",113.23,97.5,129.36],

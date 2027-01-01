@@ -5,7 +5,7 @@
    dated at "since" (the first refresh that saw it). Absent file / absent key →
    factors.js anchors are used unchanged. */
 window.MMURR_API_PRICES = {
-  "fetched": "2026-12-31",
+  "fetched": "2027-01-01",
   "source": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
   "models": {
     "oa:auto": {
@@ -28,9 +28,9 @@ window.MMURR_API_PRICES = {
     },
     "gm:flash": {
       "id": "gemini/gemini-3.8-flash",
-      "in": 0.75,
-      "out": 3.75,
-      "since": "2026-09-29"
+      "in": 1.5,
+      "out": 7.5,
+      "since": "2027-01-01"
     },
     "gm:pro": {
       "id": "gemini/gemini-4-carbon",
@@ -97,9 +97,9 @@ window.MMURR_API_PRICES = {
       "n": 13
     },
     "Meta": {
-      "in": 0.302,
-      "out": 0.925,
-      "n": 12
+      "in": 0.334,
+      "out": 1,
+      "n": 13
     },
     "Mistral AI": {
       "in": 0.7,
